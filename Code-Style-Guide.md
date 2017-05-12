@@ -24,4 +24,5 @@ Command line interfaces (`bin/improver-*`) should be tested to at least a limite
 ## Constants
 If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in lib/improver/constants.py.
 
-
+## Variable Names
+2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).

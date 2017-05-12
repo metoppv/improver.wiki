@@ -3,7 +3,7 @@
 ## General style
 In general, follow the Google style guide, which is very sensible: https://google.github.io/styleguide/pyguide.html.
 
-Be aware that code must pass the `pep8` automated test, and our implementation of Codacy on GitHub (coming soon) will give you a mark based around `pylint` (with some caveats).
+Be aware that code must pass the `pep8` automated test, and our implementation of Codacy on GitHub (coming soon) will give you a mark based around `pylint` (with some caveats). A pylint score of >8 is OK, >9 is good - skip pylint-misled errors for e.g. numpy (e.g. with `pylint --extension-pkg-whitelist=numpy`).
 
 ### Modular code
 Encapsulate non-trivial code in classes with unit tests in modules less than 1000 lines (ideally). If it is a lot of related code (for example >2-3 modules at >2000 lines apiece), consider making a package of modules. This is especially true if you think that the code will grow later.

@@ -5,4 +5,4 @@ If IMPROVER code change:
  2) Meets [code style guide](https://github.com/metoppv/improver/wiki/IMPROVER-code-style-guide)
  3) All new plugin functionality unit tested if it is reasonable to do so (i.e. if the code is anything other than obvious).
  4) CLI acceptance tests have been added if CLI has been added
- 5) Reviewed by at least one person, but always at least 2 for serious changes
+ 5) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes

@@ -22,7 +22,7 @@ After discussion the ticket should:
 * Not be out of date
 * Be unique, not be captured by other tickets
 * Have linked to related work
-* Have clear acceptance criteria
+* Have clear acceptance criteria including tests to be carried out or written
 
 ## **Ready** column on the board
 If the ticket has all the relevant information on it, then it can be placed in ready, so that everyone knows it is ready for work. This column may only exist temporarily whilst we work through getting all the tickets updated with all the information required for them to be ready to start work.

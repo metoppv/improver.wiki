@@ -11,6 +11,11 @@ Encapsulate non-trivial code in classes with unit tests in modules less than 100
 ### Unit Testing
 Add unit tests for functions and methods of classes where reasonable. You should add a unit test if the logic in the function or method is not reasonably obvious from just looking at it. Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
 
+Unit tests should:
+1. Ensure the correct output is generated in good cases.
+2. Raise exceptions as required for bad cases.
+3. Consider edge cases e.g. cubes with different input dimensions.
+
 ## Plugins
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using `process(cube)`. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both.

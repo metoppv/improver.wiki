@@ -8,7 +8,7 @@
 6. Respond to the reviewers' comments and update the pull request accordingly. This will be an iterative process.
 7. Once the first reviewer is satisfied, move the ticket forward into the "Second Review" column. Ensure that someone is aware of their responsibility to provide a second review.
 8. Respond to the second reviewers' comments and update the pull request accordingly. This will be an iterative process.
-9. By the end of the second review, the technical and scientific changes, if required, made in the pull request should have been thoroughly reviewed. If required from a scientific perspective, ensure that a subject matter expert is satisfied with the changes.
+9. By the end of the second review, the technical and scientific changes, if required, made in the pull request should have been thoroughly reviewed. If required from a scientific or technical perspective, ensure that a subject matter expert is satisfied with the changes.
 10. Prior to moving the issue into the "Done" column, notify the Product Owner that the issue has been completed, and discuss the functionality implemented.
 
 # **As a Reviewer:**

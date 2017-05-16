@@ -22,5 +22,11 @@
   5. The criteria within the Definition of Done has been satisfied. 
   6. Ensure their testing is documented on the issue.
 * Main reviewers should post comments to the pull request to show that they have completed: i, ii, iii, iv, v, vi.
+* Things to consider when reading through the code are:
+  1. Naming conventions and coding style - Does the code follow the expected protocols for formatting, style and naming? Do the names chosen make sense?
+  2. Design - How does the code fit in with overall IMPROVER design? Is the code in the right place? Could the new code have reused existing code?
+  3. Readability and Maintainability - Are the names used meaningful? Are the functions understandable, with the use of the provided docstrings and comments? 
+  4. Functionality - Does the code do what is supposed to? Are errors handled appropriately? Have edge cases been considered?
+  5. Test coverage - Do the tests provided cover the expected situations? Are the tests understandable?
 * If this is a first review, the developer should then move the issue into "Second Review" and a second reviewer should ensure that the criteria listed above have been met. The Scrum Master can be consulted, if necessary.
 * If this is a second review, the developer should contact the Product Owner prior to moving the issue into the "Done" column. The Scrum Master can be consulted, if necessary.

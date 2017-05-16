@@ -1,10 +1,10 @@
 # Definition of Done
 
 If IMPROVER code change:
- 1) Meets acceptance criteria in issue (if it is a bugfix PR, the bugfix PR should accurately spell out the problem being fixed with a user story)
- 2) Meets [code style guide](https://github.com/metoppv/improver/wiki/IMPROVER-code-style-guide)
+ 1) Meets acceptance criteria in issue (if it is a bugfix PR, the bugfix PR should accurately spell out the problem being fixed with a user story).
+ 2) Meets [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide).
  3) All new plugin functionality unit tested if it is reasonable to do so (i.e. if the code is anything other than obvious).
- 4) CLI acceptance tests have been added if CLI has been added
+ 4) CLI acceptance tests have been added if CLI has been added.
  5) Known bugs fixed, or follow-on issues have been raised.
- 6) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes
+ 6) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.
  7) Prepare input to sprint demo e.g. slides.

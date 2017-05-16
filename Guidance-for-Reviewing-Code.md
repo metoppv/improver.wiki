@@ -1,4 +1,4 @@
-**As a Developer:**
+# **As a Developer:**
 * Implement the functionality required in the issue, and push the branch up to origin.
 * Check the code with respect to the standards in the Definition of Done.
 * Create a pull request.
@@ -8,9 +8,10 @@
 * Respond to the reviewers' comments and update the pull request accordingly. This will be an iterative process.
 * Once the first reviewer is satisfied, move the ticket forward into the "Second Review" column. Ensure that someone is aware of their responsibility to provide a second review.
 * Respond to the second reviewers' comments and update the pull request accordingly. This will be an iterative process.
+* By the end of the second review, the technical and scientific changes, if required, made in the pull request should have been thoroughly reviewed. If required from a scientific perspective, ensure that a subject matter expert is satisfied with the changes.
 * Prior to moving the issue into the "Done" column, notify the Product Owner that the issue has been completed, and discuss the functionality implemented.
 
-**As a Reviewer:**
+# **As a Reviewer:**
 * Issues should be assigned to a main reviewer. Adding multiple reviewers to the pull request is encouraged to help share expertise. The Scrum Master may be able to help with assigning pull requests for review.
 * All reviewers are encouraged to add comments to the pull request.
 * Main reviewers should:

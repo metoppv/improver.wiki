@@ -30,7 +30,8 @@ Valid examples include:
 * `Sub-grid rain: Improve behaviour at domain edge`
 
 ## Labelling issues
-A number of labels are available for helping the categorise the available issues. Existing labels for the "type" of an issue are:
+A number of labels are available for helping the categorise the available issues. Existing labels are:
+### Type
 * Administrative: The issue involves general administrative tasks, such as, arranging meetings. 
 * Bug: The functionality is not behaving as expected.
 * Documentation: The addition and/or improvement of documentation, either within the code, or in terms of writing documents and reports.
@@ -41,6 +42,17 @@ A number of labels are available for helping the categorise the available issues
 * Optimisation: An optimisation task mostly focussed on improving the timeliness of processing.
 * Review: A review of the current status of a piece of functionality is required, ahead of starting more work.
 * Technical Debt: Previous issues have resulted in the accumulation of technical debt. These issues do the groundwork to remove the technical debt.
+
+### Inactive: 
+* Duplicate: A duplicate issue exists, or is already in progress to deal with the features described in this issue.
+Invalid: The basis of this issue is invalid, so it is not actually required.
+* Won't fix: For technical, scientific, administrative or other reasons, it is not possible to fix the problem described in this issue, and alternative solutions may need to be investigated.
+* On Hold: Work started on this issue, however, the priority of this issue decreased, and is now On Hold, potentially until a firmer requirement can be established.
+
+### Problem:
+* Blocked: Progress on the issue is blocked. This may require input from others to resolve this issue, or progress of this issue is blocked until other issues have been resolved.
+* Discussion: This issue is in progress but a broader discussion is required to continue making progress, in order to better understand the requirements, or obtain input into potential solutions to the problem.
+* Help Wanted: Assistance is required, potentially in terms of an informal code review, or a dialogue to help make decisions regarding e.g. structuring, style preferences, etc.
 
 ## Ready to discuss
 Tickets are ready for discussion if as much information as possible has been added to the ticket by the person raising the issue. It should then be discussed with the person who will carry out the work, and any others who may be involved (e.g people who may end up reviewing the change) or anyone able to give useful advice and input. This should ensure that the acceptance criteria are clear and everyone understands what is involved. The splitting up of the ticket into reasonable sized chunks also needs to be considered at this stage, to aid reviewing and to ensure that the simplest and highest priority functionality is implemented first.

@@ -15,6 +15,18 @@ When creating new tickets you should follow the template provided:
 
 You should fill in the first sentence, explaining the functionality required and who will use it. Make sure you link to any related work, especially prerequisites. You can add more detailed descriptions and fill in the acceptance criteria to describe what tasks need to be completed and what testing might be needed.
 
+## Labelling issues
+* Administrative: The issue involves general administrative tasks, such as, arranging meetings. 
+* Bug: The functionality is not behaving as expected.
+* Documentation: The addition and/or improvement of documentation, either within the code, or in terms of writing documents and reports.
+* Enhancement: An enhancement to existing functionality.
+* Feature: New functionality that does not yet exist in the project.
+* Investigative: A more open-ended investigation, into a technical or scientific development, which may or may not lead to future work to implement the results of the investigation.
+* Maintenance: Improvements to the design, structuring and/or behaviour of a function. Can be viewed as the removal of minor technical debt to improve the supportability and maintainability.
+* Optimisation: An optimisation task mostly focussed on improving the timeliness of processing.
+* Review: A review of the current status of a piece of functionality is required, ahead of starting more work.
+* Technical Debt: Previous issues have resulted in the accumulation of technical debt. These issues do the groundwork to remove the technical debt.
+
 ## Ready to discuss
 Tickets are ready for discussion if as much information as possible has been added to the ticket by the person raising the issue. It should then be discussed with the person who will carry out the work, and any others who may be involved (e.g people who may end up reviewing the change) or anyone able to give useful advice and input. This should ensure that the acceptance criteria are clear and everyone understands what is involved. The splitting up of the ticket into reasonable sized chunks also needs to be considered at this stage, to aid reviewing and to ensure that the simplest and highest priority functionality is implemented first.
 

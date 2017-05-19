@@ -15,7 +15,22 @@ When creating new tickets you should follow the template provided:
 
 You should fill in the first sentence, explaining the functionality required and who will use it. Make sure you link to any related work, especially prerequisites. You can add more detailed descriptions and fill in the acceptance criteria to describe what tasks need to be completed and what testing might be needed.
 
+## Ticket naming conventions
+A new issue/ticket should be created following the layout below as a guideline. This helps to make it easier to find related issues. 
+
+`Theme: Title`
+
+A valid theme may refer to the primary piece of functionality affected by the issue. The title is a meaningful description of the issue's content.
+Valid examples include:
+* `Neighbourhood processing: Configurable radius by lead time`
+* `Ensemble Calibration: Addition of log-normal CRPS minimisation`
+* `Blending: Introduce variable blending weights with lead time`
+* `Ancillary Generation: Set-up high resolution topography`
+* `Governance: Level 1 data requirements`
+* `Sub-grid rain: Improve behaviour at domain edge`
+
 ## Labelling issues
+A number of labels are available for helping the categorise the available issues. Existing labels for the "type" of an issue are:
 * Administrative: The issue involves general administrative tasks, such as, arranging meetings. 
 * Bug: The functionality is not behaving as expected.
 * Documentation: The addition and/or improvement of documentation, either within the code, or in terms of writing documents and reports.

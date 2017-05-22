@@ -56,6 +56,7 @@ Invalid: The basis of this issue is invalid, so it is not actually required.
 
 ### Size:
 Sizes are used to provide estimates regarding the "size" of a given task. The size of a task should only be added to an issue after agreement with other team members regarding the amount of effort that will be required to fulfil the acceptance criteria stated on the issue.  
+Options for the size are: 1, 2, 3, 5, 8, 13, 20, 40, 100, or alternatively described as [Story Points](https://www.mountaingoatsoftware.com/blog/what-are-story-points).
 
 ## Ready to discuss
 Tickets are ready for discussion if as much information as possible has been added to the ticket by the person raising the issue. It should then be discussed with the person who will carry out the work, and any others who may be involved (e.g people who may end up reviewing the change) or anyone able to give useful advice and input. This should ensure that the acceptance criteria are clear and everyone understands what is involved. The splitting up of the ticket into reasonable sized chunks also needs to be considered at this stage, to aid reviewing and to ensure that the simplest and highest priority functionality is implemented first.

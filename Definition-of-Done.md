@@ -5,7 +5,9 @@ If IMPROVER code change:
  2) Meets [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide).
  3) All new plugin functionality unit tested if it is reasonable to do so (i.e. if the code is anything other than obvious).
  4) CLI acceptance tests have been added if CLI has been added.
- 5) Known bugs fixed, or follow-on issues have been raised.
- 6) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.
- 7) Ensure licence information referred to in the [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide) is included within any new files.
- 8) Prepare input to sprint demo e.g. slides.
+ 5) All tests pass.
+ 6) Codacy GitHub check passes (if Codacy raises something unreasonable, ask for a tweak to be made to Codacy settings to allow it to pass)
+ 6) Known bugs fixed, or follow-on issues have been raised.
+ 7) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.
+ 8) Ensure licence information referred to in the [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide) is included within any new files.
+ 9) Prepare input to sprint demo e.g. slides.

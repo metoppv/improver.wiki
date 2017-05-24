@@ -20,6 +20,51 @@ Unit tests should:
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both.
 
+```python
+class MyPlugin (object):  # Use PascalCase (https://en.wikipedia.org/wiki/PascalCase) for class name.
+
+    """
+    A meaningful docstring to describe the purpose of the plugin.
+    """
+
+    def __init__(self, simple_variable): # Simple variables can be passes into the __init__ method.
+        """
+        Description of what's done in __init__ e.g. Set up processing for MyPlugin.
+
+        Parameters
+        ----------
+        simple_variable : float
+            A simple variable to demonstrate how a variable is passed to
+            the __init__ method.
+        """
+        self.simple_variable = simple_variable
+
+    def __repr__(self):
+        """
+        Docstring to describe the repr, which should return a
+        printable representation of the object.
+        """
+        return "MyPlugin(simple_variable={0})".format(self.simple_variable)
+
+    def process(self, cube): # Method names are in snake_case (https://en.wikipedia.org/wiki/Snake_case)
+        """
+        Description for what's done in the process method.
+
+        Parameters
+        ----------
+        cube : iris.cube.Cube
+            An example cube for processing.
+        Returns
+        -------
+        new_cube : iris.cube.Cube
+            Output cube after multiplying the input cube by the
+            simple variable.
+        """
+        # Inline comments can be added, if required.
+        new_cube = cube * self.simple_variable
+        return new_cube
+```
+
 ## Command Line Interface (CLI)
 Add a command line interface (`bin/improver-*`) when code is intended to be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction).
 

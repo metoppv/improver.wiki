@@ -18,16 +18,17 @@ Unit tests should:
 
 ## Plugins
 
-Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both.
+Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case)
+
 
 ```python
-class MyPlugin (object):  # Use PascalCase (https://en.wikipedia.org/wiki/PascalCase) for class name.
+class MyPlugin (object):
 
     """
     A meaningful docstring to describe the purpose of the plugin.
     """
-
-    def __init__(self, simple_variable): # Simple variables can be passes into the __init__ method.
+    # Simple variables can be passes into the __init__ method.
+    def __init__(self, simple_variable): 
         """
         Description of what's done in __init__ e.g. Set up processing for MyPlugin.
 
@@ -43,9 +44,9 @@ class MyPlugin (object):  # Use PascalCase (https://en.wikipedia.org/wiki/Pascal
         Docstring to describe the repr, which should return a
         printable representation of the object.
         """
-        return "MyPlugin(simple_variable={0})".format(self.simple_variable)
+        return "<MyPlugin: simple_variable={0}>".format(self.simple_variable)
 
-    def process(self, cube): # Method names are in snake_case (https://en.wikipedia.org/wiki/Snake_case)
+    def process(self, cube):
         """
         Description for what's done in the process method.
 

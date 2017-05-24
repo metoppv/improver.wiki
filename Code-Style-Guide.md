@@ -31,11 +31,10 @@ class MyPlugin (object):  # Use PascalCase (https://en.wikipedia.org/wiki/Pascal
         """
         Description of what's done in __init__ e.g. Set up processing for MyPlugin.
 
-        Parameters
-        ----------
-        simple_variable : float
-            A simple variable to demonstrate how a variable is passed to
-            the __init__ method.
+        Args:
+            simple_variable : float
+                A simple variable to demonstrate how a variable is passed to
+                the __init__ method.
         """
         self.simple_variable = simple_variable
 
@@ -50,15 +49,14 @@ class MyPlugin (object):  # Use PascalCase (https://en.wikipedia.org/wiki/Pascal
         """
         Description for what's done in the process method.
 
-        Parameters
-        ----------
-        cube : iris.cube.Cube
-            An example cube for processing.
-        Returns
-        -------
-        new_cube : iris.cube.Cube
-            Output cube after multiplying the input cube by the
-            simple variable.
+        Args:
+            cube : iris.cube.Cube
+                An example cube for processing.
+
+        Returns:
+            new_cube : iris.cube.Cube
+                Output cube after multiplying the input cube by the
+                simple variable.
         """
         # Inline comments can be added, if required.
         new_cube = cube * self.simple_variable

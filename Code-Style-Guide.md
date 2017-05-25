@@ -1,7 +1,7 @@
 # IMPROVER code style guide
 
 ## General style
-In general, follow the Google style guide, which is very sensible: https://google.github.io/styleguide/pyguide.html.
+In general, follow the very sensible [Google style guide](https://google.github.io/styleguide/pyguide.html).
 
 Be aware that code must pass the `pep8` automated test, and our implementation of Codacy on GitHub (coming soon) will give you a mark based around `pylint` (with some caveats). A pylint score of >8 is OK, >9 is good - skip pylint-misled errors for e.g. numpy (e.g. with `pylint --extension-pkg-whitelist=numpy`).
 
@@ -18,19 +18,21 @@ Unit tests should:
 
 ## Plugins
 
-Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case)
+Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case).
 
 
 ```python
 class MyPlugin (object):
-
     """
-    A meaningful docstring to describe the purpose of the plugin.
+    Title sentence to describe purpose of MyPlugin.
+
+    Further description to help create a meaningful docstring.
     """
     # Simple variables can be passes into the __init__ method.
     def __init__(self, simple_variable): 
         """
-        Description of what's done in __init__ e.g. Set up processing for MyPlugin.
+        Description of what's done in __init__ e.g. 
+        Set up processing for MyPlugin.
 
         Args:
             simple_variable : float

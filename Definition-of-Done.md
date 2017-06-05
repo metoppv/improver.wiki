@@ -7,7 +7,7 @@ If IMPROVER code change:
  4) CLI acceptance tests have been added if CLI has been added.
  5) All tests pass (can be run locally using /bin/improver-tests).
  6) Codacy GitHub check passes (if Codacy raises something unreasonable, ask for a tweak to be made to Codacy settings to allow it to pass)
- 6) Known bugs fixed, or follow-on issues have been raised.
+ 6) Known bugs fixed, or follow-on issues have been raised. Make sure the product owner is aware of any follow on tickets that have been raised.
  7) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.
  8) Ensure licence information referred to in the [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide) is included within any new files.
  9) Prepare input to sprint demo e.g. slides.

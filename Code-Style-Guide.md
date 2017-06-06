@@ -66,6 +66,18 @@ class MyPlugin (object):
         return new_cube
 ```
 
+## Functions
+Functions may live in one of several places. Where they should live depends on how they will be used.
+
+**Case 1:** A function used in more than one module.
+- In this case the function should be located in a shared location e.g. utilities.py
+
+**Case 2:** A function used by several classes within one module.
+- The function should be kept outside of any one class, but within the module.
+
+**Case 3:** A function used only within a single class.
+- Should be kept within the class; as a static method if it makes no use of self.
+
 ## Command Line Interface (CLI)
 Add a command line interface (`bin/improver-*`) when code is intended to be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction).
 

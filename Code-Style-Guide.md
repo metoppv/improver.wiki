@@ -66,8 +66,8 @@ class MyPlugin (object):
         return new_cube
 ```
 
-## Functions
-Functions may live in one of several places. Where they should live depends on how they will be used.
+## Helper Functions/Methods
+Helper functions or methods may live in one of several places. Where they should live depends on how they will be used.
 
 **Case 1:** A function used in more than one module.
 - In this case the function should be located in a shared location e.g. utilities.py

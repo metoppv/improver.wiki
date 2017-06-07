@@ -48,6 +48,40 @@ class MyPlugin (object):
         """
         return "<MyPlugin: simple_variable={0}>".format(self.simple_variable)
 
+    @staticmethod
+    def _my_static_method(cube):
+        """
+        Description of what _my_static_method is trying to do.
+        An underscore at the start of this method name indicates that
+        it is a private function i.e. it is not accessed outside of
+        this class.
+
+        Args:
+            cube : iris.cube.Cube
+                An example cube for processing by my_static_method.
+
+        Returns:
+            new_cube : iris.cube.Cube
+                Output cube after manipulation.
+        """
+        new_cube = cube * 2
+        return new_cube
+
+    def _my_method(self):
+        """
+        Description of what _my_method is trying to do.
+        This method uses the instance of the class, and therefore
+        shouldn't be a static method. An underscore at the start of 
+        this method name indicates that it is a private function 
+        i.e. it is not accessed outside of this class.
+
+        Returns:
+            updated_simple_variable : float
+                Output cube after manipulation.
+        """
+        updated_simple_variable = (self.simple_variable * 2)/3  
+        return updated_simple_variable      
+
     def process(self, cube):
         """
         Description for what's done in the process method.
@@ -62,7 +96,9 @@ class MyPlugin (object):
                 simple variable.
         """
         # Inline comments can be added, if required.
-        new_cube = cube * self.simple_variable
+        cube = self._my_static_method(cube)
+        simple_variable = self._my_method()
+        new_cube = cube * simple_variable
         return new_cube
 ```
 

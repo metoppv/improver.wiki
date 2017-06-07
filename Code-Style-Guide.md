@@ -22,16 +22,16 @@ Plugins (classes) should be an example of a non-trivial algorithm or set of algo
 
 
 ```python
-class MyPlugin (object):
+class MyPlugin(object):
     """
     Title sentence to describe purpose of MyPlugin.
 
     Further description to help create a meaningful docstring.
     """
     # Simple variables can be passes into the __init__ method.
-    def __init__(self, simple_variable): 
+    def __init__(self, simple_variable):
         """
-        Description of what's done in __init__ e.g. 
+        Description of what's done in __init__ e.g.
         Set up processing for MyPlugin.
 
         Args:
@@ -49,12 +49,12 @@ class MyPlugin (object):
         return "<MyPlugin: simple_variable={0}>".format(self.simple_variable)
 
     @staticmethod
-    def _my_static_method(cube):
+    def my_static_method(cube):
         """
         Description of what _my_static_method is trying to do.
-        An underscore at the start of this method name indicates that
-        it is a private function i.e. it is not accessed outside of
-        this class.
+        An underscore at the start of this method name may be used to
+        indicate that it is a private function i.e. it is not accessed
+        outside of this class.
 
         Args:
             cube : iris.cube.Cube
@@ -71,16 +71,16 @@ class MyPlugin (object):
         """
         Description of what _my_method is trying to do.
         This method uses the instance of the class, and therefore
-        shouldn't be a static method. An underscore at the start of 
-        this method name indicates that it is a private function 
+        shouldn't be a static method. An underscore at the start of
+        this method name indicates that it is a private function
         i.e. it is not accessed outside of this class.
 
         Returns:
             updated_simple_variable : float
                 Output cube after manipulation.
         """
-        updated_simple_variable = (self.simple_variable * 2)/3  
-        return updated_simple_variable      
+        updated_simple_variable = (self.simple_variable * 2)/3
+        return updated_simple_variable
 
     def process(self, cube):
         """
@@ -96,9 +96,9 @@ class MyPlugin (object):
                 simple variable.
         """
         # Inline comments can be added, if required.
-        cube = self._my_static_method(cube)
-        simple_variable = self._my_method()
-        new_cube = cube * simple_variable
+        cube = self.my_static_method(cube)
+        new_simple_variable = self._my_method()
+        new_cube = cube * new_simple_variable
         return new_cube
 ```
 

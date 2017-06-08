@@ -1,5 +1,6 @@
 ## Creating new tickets
 
+### User stories
 When creating new tickets you should follow the template provided:
 
 >As a X I want Y so that Z
@@ -12,8 +13,20 @@ When creating new tickets you should follow the template provided:
 > * A
 > * B
 > * C
+>
+> Subtasks
+> - [ ] subtask 1 with link to pull request (or subtask issue if we it does not involve code changes)
+> - [ ] subtask 2 with link to pull request (or subtask issue if we it does not involve code changes)
 
 You should fill in the first sentence, explaining the functionality required and who will use it. Make sure you link to any related work, especially prerequisites. You can add more detailed descriptions and fill in the acceptance criteria to describe what tasks need to be completed and what testing might be needed.
+A good reference for understanding what a user story is is here: http://www.romanpichler.com/blog/10-tips-writing-good-user-stories/
+
+### Subtasks
+We will use subtasks (which may either show up as a pull request or an issue) to divide the work up and review it in stages. We can then see how far through completing a story by ticking them off.
+
+### Epics
+We will also be using epics which are really just huge user stories that are too big for one sprint. We can split off smaller user stories from epics which are pulled into sprints.
+
 
 ## Ticket naming conventions
 A new issue/ticket should be created following the layout below as a guideline. This helps to make it easier to find related issues. 

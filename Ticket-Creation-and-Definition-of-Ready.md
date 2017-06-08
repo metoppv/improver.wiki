@@ -20,17 +20,21 @@ When creating new tickets you should follow the template provided:
 
 You should fill in the first sentence, explaining the functionality required and who will use it. Make sure you link to any related work, especially prerequisites. You can add more detailed descriptions and fill in the acceptance criteria to describe what tasks need to be completed and what testing might be needed.
 
-Make sure they use the `user story` label.
+Make sure they use the `Category: User Story` label.
 
 A good reference for understanding what a user story is is here: http://www.romanpichler.com/blog/10-tips-writing-good-user-stories/
 
 ### Subtasks
 We will use subtasks (which may either show up as a pull request or an issue) to divide the work up and review it in stages. We can then see how far through completing a story by ticking them off.
-Make sure they use the `subtask` label.
+Make sure they use the `Category: Subtask` label.
 
 ### Epics
 We will also be using epics which are really just huge user stories that are too big for one sprint. We can split off smaller user stories from epics which are pulled into sprints.
-Make sure they use the `epic` label.
+Make sure they use the `Category: Epic` label.
+
+### Technical issues:
+
+Technical issues and underpinning technical functionality may not fit into user stories. They should be labelled as `Type: Technical Debt` if they are fixes to code already implemented or `Type: Technical Infrastructure` if they are implementing new underpinning technical functionality.
 
 ## Ticket naming conventions
 A new issue/ticket should be created following the layout below as a guideline. This helps to make it easier to find related issues. 

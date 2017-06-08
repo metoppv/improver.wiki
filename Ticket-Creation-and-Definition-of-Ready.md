@@ -15,8 +15,8 @@ When creating new tickets you should follow the template provided:
 > * C
 >
 > Subtasks
-> - [ ] subtask 1 with link to pull request (or subtask issue if we it does not involve code changes)
-> - [ ] subtask 2 with link to pull request (or subtask issue if we it does not involve code changes)
+> - [ ] subtask 1 with link to pull request (or subtask issue if it does not involve code changes)
+> - [ ] subtask 2 with link to pull request (or subtask issue if it does not involve code changes)
 
 You should fill in the first sentence, explaining the functionality required and who will use it. Make sure you link to any related work, especially prerequisites. You can add more detailed descriptions and fill in the acceptance criteria to describe what tasks need to be completed and what testing might be needed.
 

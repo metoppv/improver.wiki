@@ -18,7 +18,7 @@ These should be under `bin/improver-XXXXXX` where `XXXXXX` is the name of the ut
 
 ## Command line testing
 
-Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `tests/improver-nbhood` for examples. These tests are written under the (https://github.com/sstephenson/bats)[BATS] test framework, which is essentially decorated Bash.
+Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `tests/improver-nbhood` for examples. These tests are written under the [BATS](https://github.com/sstephenson/bats) test framework, which is essentially decorated Bash.
 
 Create a new subdirectory under `tests/` for your utility (e.g. `tests/improver-foobar/`).
 

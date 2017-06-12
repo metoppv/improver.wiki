@@ -18,4 +18,18 @@ These should be under `bin/improver-XXXXXX` where `XXXXXX` is the name of the ut
 
 ## Command line testing
 
-Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `tests/improver-nbhood` for examples. You should have one test for the help option (to document the interface) and at least one acceptance test. The point of acceptance tests is not to replicate the unit tests and test edge cases, but to provide reference test data for input and a known good output data.
+Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `tests/improver-nbhood` for examples. These tests are written under the (https://github.com/sstephenson/bats)[BATS] test framework, which is essentially decorated Bash.
+
+Create a new subdirectory under `tests/` for your utility (e.g. `tests/improver-foobar/`).
+
+Underneath that subdirectory, you should have one test for the help option (to document the interface). You should be able to copy one of the existing tests from another utility and then modify it.
+
+You should also have at least one acceptance test (but don't go overboard). The point of acceptance tests is not to replicate the unit tests and test edge cases, but to provide reference test data to explain and test normal use of the script.
+
+### How to write an acceptance test
+
+Look at some of the existing acceptance tests for inspiration and figure out which command you will run, and the input file you would like to use.
+
+Make sure acceptance tests data directory is set up at your site (see https://github.com/metoppv/improver/wiki/Running-at-your-site), or your copy of it, with the correct `IMPROVER_ACC_TEST_DIR` environment variable set up to override the default. 
+
+Create a new subdirectory in that directory corresponding to the name of your utility minus the `improver-` prefix (e.g. `nbhood` for `improver-nbhood`. Create another subdirectory underneath that for the name of the test (e.g. `basic` for `02-basic.bats`). You should then create an `input.nc` file under there and then generate a `kgo.nc` file there using the same command you will test with.

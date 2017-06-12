@@ -17,7 +17,7 @@ module load pythonlatest
 
 # Set a default location for IMPROVER_ACC_TEST_DIR to pick up input and output test files.
 export IMPROVER_ACC_TEST_DIR=${IMPROVER_ACC_TEST_DIR:-$HOME/improver_acc_tests/}
-
+```
 
 ## Input data for acceptance tests
 

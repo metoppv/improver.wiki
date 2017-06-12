@@ -1,5 +1,5 @@
 
-# Running IMPROVER at your site
+# Running at your site
 
 IMPROVER should 'just work' when the software requirements are met, the code is downloaded and the `bin/` directory put in your PATH.
 

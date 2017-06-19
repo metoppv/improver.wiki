@@ -117,7 +117,7 @@ Helper functions or methods may live in one of several places. Where they should
 ## Command Line Interface (CLI)
 Add a command line interface (`bin/improver-*`) when code is intended to be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction).
 
-IMPROVER data is ensemble-oriented and will always have a ensemble dimension as the first data dimension. A CLI should be capable of processing NetCDF cubes with either realization, percentiles, or probabilities over thresholds as the first data dimension.
+IMPROVER data is ensemble-oriented and will always have a ensemble dimension as the first data dimension. A CLI should be capable of processing NetCDF containing a single cube with either realization, percentiles, or probabilities over thresholds as the first data dimension.
 
 ### CLI Acceptance Tests
 Command line interfaces (`bin/improver-*`) should be tested to at least a limited extent (full functionality is tested as part of the unit tests). Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test using BATS to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.

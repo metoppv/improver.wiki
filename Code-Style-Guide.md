@@ -16,6 +16,20 @@ Unit tests should:
 2. Raise exceptions as required for bad cases.
 3. Consider edge cases e.g. cubes with different input dimensions.
 
+Unit test methods should have a first line title in the docstring like this:
+
+```python
+"""Test the thing."""
+```
+
+rather than:
+
+```python
+"""
+Test the thing.
+"""
+```
+
 ## Plugins
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object.

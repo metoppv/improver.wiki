@@ -14,7 +14,7 @@ These should normally take Iris cubes as input and output. To obtain Iris cubes 
 
 ## Command line utility
 
-These should be under `bin/improver-XXXXXX` where `XXXXXX` is the name of the utility (e.g. `nbhood`, `threshold`, `ecc`). They should have sensible options and or arguments.
+These should be under `bin/improver-XXXXXX` where `XXXXXX` is the name of the utility (e.g. `nbhood`, `threshold`, `ecc`). They should have sensible options and or arguments. When they deal with model data (as opposed to e.g. ancillary files) they should expect NetCDF containing a single cube with an ensemble-CDF related dimension as the first dimension - one of realization, percentiles, or probability over thresholds.
 
 ## Command line testing
 

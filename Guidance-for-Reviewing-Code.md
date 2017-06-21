@@ -18,7 +18,7 @@
 3. Main reviewers should:
    1. **Read the code and post in-line comments for suggested alterations.**
    2. **Ensure unit tests are run and pass.**
-   3. **Ensure command line interface acceptance tests run and pass.**
+   3. **Ensure command line interface acceptance tests run and pass. These must be ran on the desktop using bin/improver tests as they are not run by travis**
    4. **The Acceptance Criteria defined within the associated issue has been met.**
    5. **The criteria within the Definition of Done has been satisfied.** 
    6. **Ensure their testing is documented on the issue.**

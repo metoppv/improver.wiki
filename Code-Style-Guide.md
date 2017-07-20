@@ -8,13 +8,39 @@ Be aware that code must pass the `pep8` automated test, and our implementation o
 ### Modular code
 Encapsulate non-trivial code in classes with unit tests in modules less than 1000 lines (ideally). If it is a lot of related code (for example >2-3 modules at >2000 lines apiece), consider making a package of modules. This is especially true if you think that the code will grow later.
 
-### Unit Testing
+## Unit Testing
 Add unit tests for functions and methods of classes where reasonable. You should add a unit test if the logic in the function or method is not reasonably obvious from just looking at it. Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
 
 Unit tests should:
 1. Ensure the correct output is generated in good cases.
 2. Raise exceptions as required for bad cases.
 3. Consider edge cases e.g. cubes with different input dimensions.
+
+
+### Unit test structure
+
+Unit tests for classes should be in separate files, named as:
+
+`test_<class name in camel case>.py`
+
+Each function of the class should be tested in its own Test class:
+
+`class Test_<function name>()`
+
+Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
+
+`e.g. test_check_coordinate_without_forecast_period()`
+
+Tests for files containing functions external to classes should be in test files named for the source file:
+
+`e.g. utilities/cube_manipulation.py --> tests/utilities/test_cube_manipulation.py`
+
+The format thereafter should be the same as for functions found within classes:
+
+`e.g. class Test_<function name>() etc.`
+
+In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
+
 
 Unit test methods should have a first line title in the docstring like this:
 

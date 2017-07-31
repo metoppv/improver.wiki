@@ -85,10 +85,7 @@ class MyPlugin(object):
         self.simple_variable = simple_variable
 
     def __repr__(self):
-        """
-        Docstring to describe the repr, which should return a
-        printable representation of the object.
-        """
+        """Docstring to describe the repr."""
         return "<MyPlugin: simple_variable={0}>".format(self.simple_variable)
 
     @staticmethod

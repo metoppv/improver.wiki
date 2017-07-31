@@ -11,3 +11,10 @@ If IMPROVER code change:
  7) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.
  8) Ensure licence information referred to in the [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide) is included within any new files.
  9) Prepare input to sprint demo e.g. slides.
+
+If IMPROVER suite change (not in this repository):
+ 1) Meets acceptance criteria in issue (if it is a bugfix PR, the bugfix PR should accurately spell out the problem being fixed with a user story).
+ 2) Follows basic style guidelines (indentation, naming, etc) in Section 2 of https://cylc.github.io/cylc/doc/suite-design-guide.pdf
+ 3) Known bugs fixed, or follow-on issues have been raised. Make sure the product owner is aware of any follow on tickets that have been raised.
+ 4) Reviewed by at least one person, at least 2 for large changes
+ 5) Prepare basic input to sprint demo e.g. slides

@@ -8,6 +8,8 @@ Be aware that code must pass the `pep8` automated test, and our implementation o
 ### Modular code
 Encapsulate non-trivial code in classes with unit tests in modules less than 1000 lines (ideally). If it is a lot of related code (for example >2-3 modules at >2000 lines apiece), consider making a package of modules. This is especially true if you think that the code will grow later.
 
+It is perfectly OK to write small pieces of functionality as self-contained functions rather than self-contained classes In general, if you find that you need more than one function to do what you want, put them in their own class.
+
 ## Unit Testing
 Add unit tests for functions and methods of classes where reasonable. You should add a unit test if the logic in the function or method is not reasonably obvious from just looking at it. Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
 

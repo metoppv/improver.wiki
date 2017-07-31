@@ -39,7 +39,7 @@ Tests for files containing functions external to classes should be in test files
 
 The format thereafter should be the same as for functions found within classes:
 
-`e.g. class Test_<function name>() etc.`
+`e.g. class Test<function name in camel case>() etc.`
 
 In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
 
@@ -57,6 +57,10 @@ rather than:
 Test the thing.
 """
 ```
+
+## Docstrings
+
+These should follow PEP8 and PEP257 - examples are shown in the example plugin code below.
 
 ## Plugins
 

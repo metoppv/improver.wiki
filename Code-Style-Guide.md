@@ -23,11 +23,11 @@ Unit tests should:
 
 Unit tests for classes should be in separate files, named as:
 
-`test_<class name in lower case>.py`
+`test_<class name in camel case>.py`
 
 Each function of the class should be tested in its own Test class:
 
-`class Test< function name in camel case >()`
+`class Test_< function name in lower snake case >()`
 
 Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
 
@@ -39,7 +39,7 @@ Tests for files containing functions external to classes should be in test files
 
 The format thereafter should be the same as for functions found within classes:
 
-`e.g. class Test<function name in camel case>() etc.`
+`e.g. class Test_<function name in lower snake case>() etc.`
 
 In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
 

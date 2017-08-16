@@ -130,7 +130,7 @@ class MyPlugin(object):
             ValueError: If the value is below or equal to
                 zero.
 
-        Warnings:
+        Warns:
             Warning: If the value is outside of the
                 expected range (> 0 and <= 50).
 

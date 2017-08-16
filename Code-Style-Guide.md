@@ -134,6 +134,11 @@ class MyPlugin(object):
             Warning: If the value is outside of the
                 expected range (> 0 and <= 50).
 
+        References:
+            Bauer, P., Thorpe, A., Brunet, G. (2015) The quiet 
+            revolution of numerical weather prediction.
+            Nature, Vol 525, pp 47-55
+
         """
         updated_simple_variable = (self.simple_variable * 2)/3
         if updated_simple_variable > 100:

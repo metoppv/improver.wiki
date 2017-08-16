@@ -124,8 +124,34 @@ class MyPlugin(object):
             updated_simple_variable : float
                 Output cube after manipulation.
 
+        Raises:
+            ValueError: If the value exceeds the allowed
+                upper limit of 100.
+            ValueError: If the value is below or equal to
+                zero.
+
+        Warnings:
+            Warning: If the value is outside of the
+                expected range (> 0 and <= 50).
+
         """
         updated_simple_variable = (self.simple_variable * 2)/3
+        if updated_simple_variable > 100:
+            msg = ("An updated simple variable of {} exceeds "
+                   "the allowable upper limit of 100."
+                   ).format(updated_simple_variable)
+            raise ValueError(msg)
+        elif updated_simple_variable > 50:
+            msg = ("The updated simple variable of {} "
+                   "is higher than expected. "
+                   "Expected range is > 0 and <= 50."
+                   ).format(updated_simple_variable)
+            raise warnings.warn(msg)
+        elif updated_simple_variable <= 0:
+             msg = ("An updated simple variable of {} is "
+                    "below the allowable lower limit of 0."
+                     ).format(updated_simple_variable)
+            raise ValueError(msg)
         return updated_simple_variable
 
     def process(self, cube):

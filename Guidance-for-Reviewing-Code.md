@@ -1,6 +1,6 @@
 # **As a Developer:**
 1. Implement the functionality required in the issue, and push the branch up to origin.
-2. Check the code with respect to the standards in the Definition of Done.
+2. Check the code with respect to the standards in the Definition of Done. Also check that new unit tests do not raise any warnings.
 3. Create a pull request.
   A main reviewer must be assigned, but adding multiple reviewers to the pull request is encouraged to help share expertise. The Scrum Master may be able to help with assigning issues for review.
 4. The relevant issue should be referenced within the pull request.
@@ -35,6 +35,7 @@
    3. **Readability and Maintainability**
       * Are the names used meaningful? 
       * Are the functions understandable, with the use of the provided docstrings and comments? 
+      * Are any warnings raised when running new unit tests.
    4. **Functionality**
       * Does the code do what is supposed to? 
       * Are errors handled appropriately? 

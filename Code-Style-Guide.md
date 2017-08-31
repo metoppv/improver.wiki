@@ -62,10 +62,6 @@ Test the thing.
 
 These should follow PEP8 and PEP257 - examples are shown in the example plugin code below.
 
-## Plugins
-
-Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 
-
 Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation building, a number of [docstring section headers](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/index.html#docstring-sections) are supported. Favoured docstring section headers are: 
 * Args: Compulsory arguments.
 * Keyword Args : Keyword arguments.
@@ -73,6 +69,10 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 * Returns: Variables returned by the function or method.
 * References: Link to available documentation.
 * Warns: Warnings raised.
+
+## Plugins
+
+Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 
 
 ```python
 class MyPlugin(object):

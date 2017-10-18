@@ -70,11 +70,18 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 * References: Link to available documentation.
 * Warns: Warnings raised.
 
+"Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See (https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
+ 
 ## Plugins
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 
 
 ```python
+""" module for MyPlugin. """
+
+import warnings
+
+
 class MyPlugin(object):
     """Title sentence to describe purpose of MyPlugin.
 
@@ -88,7 +95,7 @@ class MyPlugin(object):
         e.g. set up processing for MyPlugin.
 
         Args:
-            simple_variable : float
+            simple_variable (float):
                 A simple variable to demonstrate how a variable is passed to
                 the __init__ method.
 
@@ -101,38 +108,58 @@ class MyPlugin(object):
 
     @staticmethod
     def my_static_method(cube, multiplier=2):
-        """Description of what _my_static_method is trying to do.
-
-        An underscore at the start of this method name may be used to
-        indicate that it is a private function i.e. it is not accessed
-        outside of this class.
+        """Description of what my_static_method is trying to do.
 
         Args:
-            cube : iris.cube.Cube
+            cube (iris.cube.Cube):
                 An example cube for processing by my_static_method.
 
         Keyword Args:
-            multiplier : integer
+            multiplier (integer):
                 An example multiplicative keyword argument variable.
 
         Returns:
-            new_cube : iris.cube.Cube
+            new_cube (iris.cube.Cube):
                 Output cube after manipulation.
 
         """
         new_cube = cube * multiplier
         return new_cube
 
-    def _my_method(self):
-        """Description of what _my_method is trying to do.
+    @staticmethod
+    def my_static_method_multiple_returns(cube):
+        """Description of what my_static_method_multiple_returns
+        is trying to do.
 
-        This method uses the instance of the class, and therefore
-        shouldn't be a static method. An underscore at the start of
-        this method name indicates that it is a private function
-        i.e. it is not accessed outside of this class.
+        Args:
+            cube (iris.cube.Cube):
+                An example cube for processing.
 
         Returns:
-            updated_simple_variable : float
+            (tuple): tuple containing
+
+                **max_value** (float) - Max value of the cube data.
+
+                **min_value** (float) - Min value of the cube data.
+
+        """
+        max_value = cube.data.max()
+        min_value = cube.data.min()
+        return max_value, min_value
+
+    def my_method(self):
+        """Description of what my_method is trying to do.
+
+        This method uses the instance of the class, and therefore
+        shouldn't be a static method.
+
+        An underscore at the start of this method name
+        indicates that it is a private function
+        i.e. it is not accessed outside of this class.
+        A private function will not appear in the documentation.
+
+        Returns:
+            updated_simple_variable (float):
                 Output cube after manipulation.
 
         Raises:
@@ -146,8 +173,8 @@ class MyPlugin(object):
                 expected range (> 0 and <= 50).
 
         References:
-            Bauer, P., Thorpe, A., Brunet, G. (2015) The quiet 
-            revolution of numerical weather prediction.
+            Bauer, P., Thorpe, A., Brunet, G. (2015) The quiet
+             revolution of numerical weather prediction.
             Nature, Vol 525, pp 47-55
 
         """
@@ -155,18 +182,18 @@ class MyPlugin(object):
         if updated_simple_variable > 100:
             msg = ("An updated simple variable of {} exceeds "
                    "the allowable upper limit of 100."
-                   ).format(updated_simple_variable)
+                   .format(updated_simple_variable))
             raise ValueError(msg)
         elif updated_simple_variable > 50:
             msg = ("The updated simple variable of {} "
                    "is higher than expected. "
                    "Expected range is > 0 and <= 50."
-                   ).format(updated_simple_variable)
+                   .format(updated_simple_variable))
             raise warnings.warn(msg)
         elif updated_simple_variable <= 0:
-             msg = ("An updated simple variable of {} is "
-                    "below the allowable lower limit of 0."
-                     ).format(updated_simple_variable)
+            msg = ("An updated simple variable of {} is "
+                   "below the allowable lower limit of 0."
+                   .format(updated_simple_variable))
             raise ValueError(msg)
         return updated_simple_variable
 
@@ -174,19 +201,23 @@ class MyPlugin(object):
         """Description for what's done in the process method.
 
         Args:
-            cube : iris.cube.Cube
+            cube (iris.cube.Cube):
                 An example cube for processing.
 
         Returns:
-            new_cube : iris.cube.Cube
+            new_cube (iris.cube.Cube):
                 Output cube after multiplying the input cube by the
                 simple variable.
 
         """
         # Inline comments can be added, if required.
         cube = self.my_static_method(cube)
-        new_simple_variable = self._my_method()
-        new_cube = cube * new_simple_variable
+        (max_val,
+         min_val) = self.my_static_method_multiple_returns(cube)
+        new_cube = cube
+        if min_val > 0.0 and max_val < 100.0:
+            new_simple_variable = self.my_method()
+            new_cube = cube * new_simple_variable
         return new_cube
 ```
 

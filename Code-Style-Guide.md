@@ -35,7 +35,6 @@ Unit tests should:
 2. Raise exceptions as required for bad cases.
 3. Consider edge cases e.g. cubes with different input dimensions.
 
-
 ### Unit test structure
 
 Unit tests for classes should be in separate files, named as:
@@ -73,6 +72,34 @@ rather than:
 """
 Test the thing.
 """
+```
+
+### Numpy arrays within unit tests
+
+Within unit tests, numpy arrays are often added to check that a plugin is generating the expected results. Within unit tests, the examples below indicate how to include numpy arrays, so that they're compatible with pep8 and pylint.
+
+Example 1. In this case, spaces have been removed compared to printing a numpy array with the default printing options.
+```python
+expected = np.array(
+    [[1., 1., 1., 1., 1.],
+     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
+     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
+     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
+     [1., 1., 1., 1., 1.]])
+```
+Example 2. It is also acceptable to pad floating point values with zeros, so that the numpy array will appear as a grid, which is often convenient for our usage.
+```python
+expected = np.array(
+    [[1.000000, 1.000000, 1.000000, 1.000000, 1.000000],
+     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
+     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
+     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
+     [1.000000, 1.000000, 1.000000, 1.000000, 1.000000]])
+```
+This padding can be achieved using the following lines to print a compatible numpy array: 
+```python
+np.set_printoptions(formatter={'float': lambda x: "{0:0.6f}".format(x)})
+print repr(expected)
 ```
 
 ## Plugins

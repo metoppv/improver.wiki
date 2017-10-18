@@ -1,5 +1,21 @@
 # IMPROVER code style guide
 
+   * [IMPROVER code style guide](#improver-code-style-guide)
+      * [General style](#general-style)
+         * [Modular code](#modular-code)
+      * [Unit Testing](#unit-testing)
+         * [Unit test structure](#unit-test-structure)
+      * [Docstrings](#docstrings)
+      * [Plugins](#plugins)
+      * [Helper Functions/Methods](#helper-functionsmethods)
+      * [Command Line Interface (CLI)](#command-line-interface-cli)
+         * [CLI Acceptance Tests](#cli-acceptance-tests)
+      * [Constants](#constants)
+      * [Variable Names](#variable-names)
+      * [Licence information](#licence-information)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
 ## General style
 In general, follow the very sensible [Google style guide](https://google.github.io/styleguide/pyguide.html).
 
@@ -58,7 +74,9 @@ Test the thing.
 """
 ```
 
-## Docstrings
+## Plugins
+
+### Docstrings
 
 These should follow PEP8 and PEP257 - examples are shown in the example plugin code below.
 
@@ -71,8 +89,14 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 * Warns: Warnings raised.
 
 "Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See (https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
+
+### Constants
+If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in lib/improver/constants.py.
+
+### Variable Names
+2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).
  
-## Plugins
+### Plugin Example
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 
 
@@ -221,7 +245,7 @@ class MyPlugin(object):
         return new_cube
 ```
 
-## Helper Functions/Methods
+### Helper Functions/Methods
 Helper functions or methods may live in one of several places. Where they should live depends on how they will be used.
 
 **Case 1:** A function used in more than one module.
@@ -240,12 +264,6 @@ IMPROVER data is ensemble-oriented and will always have a ensemble dimension as 
 
 ### CLI Acceptance Tests
 Command line interfaces (`bin/improver-*`) should be tested to at least a limited extent (full functionality is tested as part of the unit tests). Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test using BATS to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
-
-## Constants
-If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in lib/improver/constants.py.
-
-## Variable Names
-2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).
 
 ## Licence information
 The following licence information should be added to each new file:

@@ -272,21 +272,20 @@ class MyPlugin(object):
             new_cube = cube * new_simple_variable
         return new_cube
 
-    def unnamed_return_example(self, cube):
-        """Description of what's being done. (This example
-        demonstrates how to set the return type when returning
-        something without a name.)
+def unnamed_return_example(cube):
+    """Description of what's being done. (This example
+    demonstrates how to set the return type when returning
+    something without a name.)
 
-        Args:
-            cube (iris.cube.Cube):
-                An example cube for processing.
+    Args:
+        cube (iris.cube.Cube):
+            An example cube for processing.
 
-        Returns:
-            string:
-                The name of the input cube.
-
-        """
-        return cube.name()
+    Returns:
+        string:
+            The name of the input cube.
+    """
+    return cube.name()
 ```
 
 ### Helper Functions/Methods

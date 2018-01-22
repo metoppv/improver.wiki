@@ -11,6 +11,7 @@
          * [Variable Names](#variable-names)
          * [Plugin Example](#plugin-example)
          * [Helper Functions/Methods](#helper-functionsmethods)
+      * [General advice to developers](#general-advice-to-developers)
       * [Command Line Interface (CLI)](#command-line-interface-cli)
          * [CLI Acceptance Tests](#cli-acceptance-tests)
       * [Licence information](#licence-information)
@@ -299,6 +300,18 @@ Helper functions or methods may live in one of several places. Where they should
 
 **Case 3:** A function used only within a single class.
 - Should be kept within the class; as a static method if it makes no use of self.
+
+## General advice to developers
+- Aim for smaller methods with a single purpose.
+- Aim for fewer logical branches in each method to make it easier to test each route through the code and make it easier to maintain.
+- Aim for simpler process methods, preferably that just call other methods in the plugin.
+- Centralise functions that check input (i.e. checking input is a cube) so we only have to test them once.
+- Aim for lower complexity scores in new code. (Scores will be added to the PRs.)
+- Aim for simple plugins with better defined purposes.
+- Think about fixing metadata separately after main array manipulation (although there are cases where it may make sense to do it together, like when adding or removing dimensions).
+- Some things that could be functions, should be functions, rather than classes (if appropriate).
+- Add comments where we do complex array or cube manipulation to make it easier for people to understand (although if these things are in separate methods they will have their own docstrings).
+- Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
 
 ## Command Line Interface (CLI)
 Add a command line interface (`bin/improver-*`) when code is intended to be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction).

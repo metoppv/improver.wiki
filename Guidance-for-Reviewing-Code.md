@@ -2,17 +2,17 @@
 1. Implement the functionality required in the issue, and push the branch up to origin.
 2. Check the code with respect to the standards in the Definition of Done. Also check that new unit tests do not raise any warnings.
 3. Create a pull request.
-  A main reviewer must be assigned, but adding multiple reviewers to the pull request is encouraged to help share expertise. The Scrum Master may be able to help with assigning issues for review.
+  A main reviewer must be assigned, but adding multiple reviewers to the pull request is encouraged to help share expertise. Please ask for help assigning reviewers if you need it.
 4. The relevant issue should be referenced within the pull request.
-5. When the above criteria are met, the issue should be moved into the "First Review" column.
 6. Respond to the reviewers' comments and update the pull request accordingly. This will be an iterative process.
-7. Once the first reviewer is satisfied, move the ticket forward into the "Second Review" column. Ensure that someone is aware of their responsibility to provide a second review.
-8. Respond to the second reviewers' comments and update the pull request accordingly. This will be an iterative process.
-9. By the end of the second review, the technical and scientific changes, if required, made in the pull request should have been thoroughly reviewed. If required from a scientific or technical perspective, ensure that a subject matter expert is satisfied with the changes.
-10. Prior to moving the issue into the "Done" column, notify the Product Owner that the issue has been completed, and discuss the functionality implemented.
+7. (Internal staff only:) Once the first reviewer is satisfied, move the ticket forward into the "Second Review" column. 
+8. Ensure that someone is aware of their responsibility to provide a second review.
+9. Respond to the second reviewers' comments and update the pull request accordingly. This will be an iterative process.
+10. By the end of the second review, the technical and scientific changes, if required, made in the pull request should have been thoroughly reviewed. If required from a scientific or technical perspective, ensure that a subject matter expert is satisfied with the changes.
+11. (Internal staff only:) Prior to moving the issue into the "Done" column, notify the Product Owner that the issue has been completed, and discuss the functionality implemented.
 
 # **As a Reviewer:**
-1. Issues should be assigned to a main reviewer. Adding multiple reviewers to the pull request is encouraged to help share expertise. The Scrum Master may be able to help with assigning pull requests for review.
+1. Issues should be assigned to a main reviewer. Adding multiple reviewers to the pull request is encouraged to help share expertise. Please ask for help assigning reviewers if you need it.
 2. All reviewers are encouraged to add comments to the pull request.
 
 3. Main reviewers should:

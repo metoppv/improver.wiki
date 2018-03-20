@@ -46,10 +46,18 @@ Invalid: The basis of this issue is invalid, so it is not actually required.
 
 
 ## Ready to discuss
-Tickets are ready for discussion if as much information as possible has been added to the ticket by the person raising the issue. It should then be discussed with the person who will carry out the work, and any others who may be involved (e.g people who may end up reviewing the change) or anyone able to give useful advice and input. This should ensure that the acceptance criteria are clear and everyone understands what is involved. The splitting up of the ticket into reasonable sized chunks also needs to be considered at this stage, to aid reviewing and to ensure that the simplest and highest priority functionality is implemented first.
+Tickets are ready for discussion if as much information as possible has been added to the ticket by the person raising the issue. We will discuss the work to ensure that the acceptance criteria are clear and everyone understands what is involved. The splitting up of the ticket into reasonable sized chunks also needs to be considered at this stage, to aid reviewing and to ensure that the simplest and highest priority functionality is implemented first.
 
-After discussion the ticket should:
-* Not be out of date
-* Be unique, not be captured by other tickets
-* Have linked to related work
-* Have clear acceptance criteria including tests to be carried out or written
+Tickets should:
+* Be independent
+* Be estimate-able
+* Be testable
+* Have acceptance criteria.
+
+We also should make an effort to:
+* Make it clear how we show the product owner it is done.
+* Use the description box to provide more information as appropriate.
+* Focus on requirements (necessary outputs, processes etc.) not solutions. Put suggested solutions in the comments on the tickets for discussion when the ticket is started.
+* Use user story format "As … I want … so that …".
+* Be clear enough so there is a shared understanding of the ticket.
+* List all dependencies and related work on the ticket.

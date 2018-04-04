@@ -36,7 +36,8 @@ A number of labels are available for helping the categorise the available issues
 ### Inactive: 
 * Duplicate: A duplicate issue exists, or is already in progress to deal with the features described in this issue.
 Invalid: The basis of this issue is invalid, so it is not actually required.
-* Won't fix: For technical, scientific, administrative or other reasons, it is not possible to fix the problem described in this issue, and alternative solutions may need to be investigated.
+* Invalid: For technical, scientific, administrative or other reasons, the premise of this issue is invalid, so can not be completed.
+* Won't fix: For technical, scientific, administrative or other reasons, it is not possible to fix the problem described in this issue, or we are acknowledging that we won't fix this issue as it's low priority, and alternative solutions may need to be investigated.
 * On Hold: Work started on this issue, however, the priority of this issue decreased, and is now On Hold, potentially until a firmer requirement can be established.
 
 ### Problem:

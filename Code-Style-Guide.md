@@ -42,6 +42,12 @@ Unit tests for classes should be in separate files, named as:
 
 `test_<class name in camel case>.py`
 
+These files for each Class should be in a sub-directory with the name of source file:
+
+`e.g. DayNightMask in utilities/solar.py --> tests/utilities/solar/test_DayNightMask.py`
+
+Each sub-directory must have a __init__.py
+
 Each function of the class should be tested in its own Test class:
 
 `class Test_< function name in lower snake case >()`

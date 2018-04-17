@@ -46,7 +46,7 @@ These files for each Class should be in a sub-directory with the name of source 
 
 `e.g. DayNightMask in utilities/solar.py --> tests/utilities/solar/test_DayNightMask.py`
 
-Each sub-directory must have a __init__.py
+Each sub-directory must have a `__init__.py`
 
 Each function of the class should be tested in its own Test class:
 

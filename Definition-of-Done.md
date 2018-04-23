@@ -9,4 +9,4 @@
  6) Known bugs fixed, or follow-on issues have been raised. Make sure the product owner is aware of any follow on tickets that have been raised.
  7) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.
  8) Ensure licence information referred to in the [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide) is included within any new files.
- 9) Prepare input to sprint demo e.g. slides.
+ 9) Prepare input to sprint demo e.g. slides. Make sure you present any new follow on work for your ticket to Product Owners.

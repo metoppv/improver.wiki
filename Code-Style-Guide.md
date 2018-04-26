@@ -109,6 +109,10 @@ np.set_printoptions(formatter={'float': lambda x: "{0:0.6f}".format(x)})
 print repr(expected)
 ```
 
+### Multiple returns
+
+Having more than one return statement in a method or function - fine if they make the code easier to understand, e.g. by decreasing the necessary nesting.
+
 ## Plugins
 
 ### Docstrings

@@ -9,6 +9,7 @@
          * [Docstrings](#docstrings)
          * [Constants](#constants)
          * [Variable Names](#variable-names)
+         * [Avoiding 64 bit floats](#avoiding-64-bit-floats)
          * [Plugin Example](#plugin-example)
          * [Helper Functions/Methods](#helper-functionsmethods)
       * [General advice to developers](#general-advice-to-developers)
@@ -134,7 +135,28 @@ If you are adding a constant and it is very specific to a particular piece of co
 
 ### Variable Names
 2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).
- 
+
+### Avoiding 64-bit floats
+The Python float and numpy default is 64 bit floating point, which equates to 15 or 16 significant digits. This is way OTT for most of our problems, where e.g. temperature to the hundredth of a Kelvin or probabilities to 0.01 are good enough. Plugin code should avoid 64 bit quantities and arithmetic wherever possible and appropriate. 64 bit floating point is OK for example for Unix time values with non-integer seconds, but not for most physical quantities or probabilities.
+
+This means passing in `dtype=np.float32` to most numpy array constructor functions (e.g. `array`, `full`, `zeros`, `ones`, `arange`) and avoiding Python floating point numbers. You could use 'astype' to cast if your array is already 64 bit, but it is best for performance to try to track down 64 bit computation at the places it comes in.
+
+```python
+
+# Bad
+foo = (bar + baz) / 2.0  # 2.0 is float64, so even if bar and baz are float32 foo will come out float64.
+qux = np.ones((1, 2, 3))  # Default np array is float64.
+wibble = np.array([wobble, wubble])  # Even if wobble and wubble are float32, no dtype is given, so float64
+fred = float(garply)  # 'float' is 64 bit floating point
+
+# Good
+foo = (bar + baz) / np.float32(2.0)  # Or alternatively np.float32((bar + baz) / 2.0).
+qux = np.ones((1, 2, 3), dtype=np.float32)
+wibble = np.array([wobble, wubble], dtype=np.float32)
+fred = np.float32(garply)
+
+```
+
 ### Plugin Example
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 

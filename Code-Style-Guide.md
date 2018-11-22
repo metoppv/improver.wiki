@@ -338,11 +338,13 @@ Helper functions or methods may live in one of several places. Where they should
 - Should be kept within the class; as a static method if it makes no use of self.
 
 ## Pull requests
-Pull requests to the IMPROVER code base should be as small as reasonably possible, so as to cover the functionality required by the change.  Large pull requests are difficult to review and lead to mistakes.  Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) suggests that for reviews to be effective reviewers should:
+Smaller pull requests (low hundreds of lines) to the IMPROVER code base are preferred to larger ones (thousand lines or higher), if reasonably possible. Very large pull requests are difficult to review and can lead to mistakes - but are sometimes necessary or more efficient for ambitious changes.
+
+In general, developers should consider whether a change that is becoming large (> 800 lines) can be submitted as a series of smaller, self-contained PRs for more manageable review. Reviewers should use their discretion in requesting PRs to be broken down if larger than this.
+
+Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) suggests that for reviews to be effective reviewers should:
 * Take time over reviews: don't review faster than 500 lines of code per hour
 * Not review more than 400 lines of code at a time, or for more than one hour continuously
-
-In general, developers should consider whether a change that is becoming large (> 800 lines) can be submitted as a series of smaller, self-contained PRs for more manageable review.  Scrum masters and reviewers should use their discretion in requesting or requiring PRs to be broken down if larger than this.
 
 ## General advice to developers
 - Aim for smaller methods with a single purpose.

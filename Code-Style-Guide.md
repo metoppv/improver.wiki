@@ -31,10 +31,18 @@ Encapsulate non-trivial code in classes with unit tests in modules less than 100
 It is perfectly OK to write small pieces of functionality as self-contained functions rather than self-contained classes In general, if you find that you need more than one function to do what you want, put them in their own class.
 
 ## Unit Testing
-Add unit tests for functions and methods of classes where reasonable. You should add a unit test if the logic in the function or method is not reasonably obvious from just looking at it. Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
+Add unit tests for functions and methods of classes where reasonable.
+
+You should add a unit test if:
+ * the logic in the function or method is not reasonably obvious from just looking at it, or
+ * the code is not otherwise covered by unit tests
+
+You don't have to add unit tests for every function or method, including private ones, if the above is true.
+
+Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
 
 Unit tests should:
-1. Pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
+1. Usually pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
 2. Use centralised test cube set-up utilities where possible.
 3. Consider the most likely uses of the plugin and ensure these are represented in the unit tests.
 4. Consider possible edge cases e.g. cubes with different input dimensions.

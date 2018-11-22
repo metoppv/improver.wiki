@@ -12,6 +12,7 @@
          * [Avoiding 64 bit floats](#avoiding-64-bit-floats)
          * [Plugin Example](#plugin-example)
          * [Helper Functions/Methods](#helper-functionsmethods)
+      * [Pull requests](#pull-requests)
       * [General advice to developers](#general-advice-to-developers)
       * [Command Line Interface (CLI)](#command-line-interface-cli)
          * [CLI Acceptance Tests](#cli-acceptance-tests)

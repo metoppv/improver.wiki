@@ -33,9 +33,12 @@ It is perfectly OK to write small pieces of functionality as self-contained func
 Add unit tests for functions and methods of classes where reasonable. You should add a unit test if the logic in the function or method is not reasonably obvious from just looking at it. Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
 
 Unit tests should:
-1. Ensure the correct output is generated in good cases.
-2. Raise exceptions as required for bad cases.
-3. Consider edge cases e.g. cubes with different input dimensions.
+1. Pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
+2. Use centralised test cube set-up utilities where possible.
+3. Consider the most likely uses of the plugin and ensure these are represented in the unit tests.
+4. Consider possible edge cases e.g. cubes with different input dimensions.
+5. Ensure the correct output is generated in good cases.
+6. Ensure exceptions are raised as required for bad cases.
 
 ### Unit test structure
 
@@ -51,7 +54,7 @@ Each sub-directory must have a `__init__.py`
 
 Each function of the class should be tested in its own Test class:
 
-`class Test_< function name in lower snake case >()`
+`class test_< function name in lower snake case >()`
 
 Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
 
@@ -63,7 +66,7 @@ Tests for files containing functions external to classes should be in test files
 
 The format thereafter should be the same as for functions found within classes:
 
-`e.g. class Test_<function name in lower snake case>() etc.`
+`e.g. class test_<function name in lower snake case>() etc.`
 
 In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
 
@@ -342,7 +345,7 @@ Helper functions or methods may live in one of several places. Where they should
 - Aim for simple plugins with better defined purposes.
 - Think about fixing metadata separately after main array manipulation (although there are cases where it may make sense to do it together, like when adding or removing dimensions).
 - Some things that could be functions, should be functions, rather than classes (if appropriate).
-- Add comments where we do complex array or cube manipulation to make it easier for people to understand (although if these things are in separate methods they will have their own docstrings).
+- Use inline comments where functionality is not immediately obvious, eg where we do complex array or cube manipulation.  Consider the top level goal: that code should be readable to a non-expert developer.
 - Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
 
 ## Command Line Interface (CLI)

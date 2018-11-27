@@ -63,7 +63,7 @@ Each sub-directory must have a `__init__.py`
 
 Each function of the class should be tested in its own Test class:
 
-`class test_< function name in lower snake case >()`
+`class Test_< function name in lower snake case >()`
 
 Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
 

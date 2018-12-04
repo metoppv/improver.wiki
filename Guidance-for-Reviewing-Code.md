@@ -48,7 +48,7 @@
 
 # **Before merging:**
 Always rerun Travis before merging a PR. Do this by:
-1. At the bottom of the PR, click `show all checks` and then details next to the Travis check.
+1. At the bottom of the PR, click `show all checks` and then `details` next to the Travis check.
 2. Click `Restart build`
 
 

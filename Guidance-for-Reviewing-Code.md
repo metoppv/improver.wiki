@@ -45,3 +45,11 @@
       * Have edge cases been considered?
 6. If this is a first review, the developer should then move the issue into "Second Review" and a second reviewer should ensure that the criteria listed above have been met. The Scrum Master can be consulted, if necessary.
 7. If this is a second review, the developer should contact the Product Owner prior to moving the issue into the "Done" column. The Scrum Master can be consulted, if necessary.
+
+# **Before merging:**
+Always rerun Travis before merging a PR. Do this by:
+1. At the bottom of the PR, click `show all checks` and then details next to the Travis check.
+2. Click `Restart build`
+
+
+If you haven't already signed into Travis with GitHub it will prompt you to do this the first time you try this, and it may take a few minutes to sync before you can see the page with the option to restart the build.

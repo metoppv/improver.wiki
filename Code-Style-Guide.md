@@ -142,6 +142,20 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 
 "Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See (https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
 
+#### Variable types
+Within docstrings, when specifying a variable type, Python built-in data types can be used directly e.g.
+* int
+* float
+* str
+* bool
+
+In order for variable types to link correctly within [readthedocs](http://improver.readthedocs.io/en/latest/?badge=latest), the `intersphinx_mapping` needs to be updated to link to the documentation of the module where the variable type originates. For example:
+* numpy.ndarray
+* datatime.datetime
+The full name of the module is required, rather than an alias e.g. numpy rather than np.
+
+Some more examples of more complex variable types can be found in the [pandas docstring guide](https://python-sprints.github.io/pandas/guide/pandas_docstring.html#parameter-types). 
+
 ### Constants
 If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in lib/improver/constants.py.
 
@@ -212,7 +226,7 @@ class MyPlugin(object):
                 An example cube for processing by my_static_method.
 
         Keyword Args:
-            multiplier (integer):
+            multiplier (int):
                 An example multiplicative keyword argument variable.
 
         Returns:

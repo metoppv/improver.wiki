@@ -386,10 +386,14 @@ Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-cod
 ## Command Line Interface (CLI)
 Add a command line interface (`bin/improver-*`) when code is intended to be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction).
 
-IMPROVER data is ensemble-oriented and will always have a ensemble dimension as the first data dimension. A CLI should be capable of processing NetCDF containing a single cube with either realization, percentiles, or probabilities over thresholds as the first data dimension. The CLI should provide the loading and saving functionality for any plugins that it calls, so that plugins only receive an Iris cube, or Iris cubes if explicitly necessary, rather than file paths.
+IMPROVER CLIs should conform to a load-process-save pattern of operation. Each CLI should include a main() function that handles user inputs, and a process() function that controls the desired processing.
+
+The main() function should include an ArgParser instance to gather user input and provide help, and should handle the loading of input files and the saving of output files. This main() function may handle IO errors, but any other validation of inputs/outputs should occur within the process method.
+
+The process method takes as arguments the options provided by ArgParser, along with the loaded files. It is within this process method that any input validation or minor pre-processing of data is undertaken, as well as the principle action of invoking IMPROVER plugins. The process method should return the outputs that are to be saved out. The doc-string for the process method should largely mirror the help provided by ArgParser; this is with an eye to future refactoring where these two components are likely to be separated.
 
 ### CLI Acceptance Tests
-Command line interfaces (`bin/improver-*`) should be tested to at least a limited extent (full functionality is tested as part of the unit tests). Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test using BATS to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
+Command line interfaces (`bin/improver-*`) must be tested using BATS tests that should be added to the improver/tests directory. Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test using BATS to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
 
 ## Licence information
 The following licence information should be added to each new file:

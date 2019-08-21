@@ -384,7 +384,7 @@ Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-cod
 - Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
 
 ## Command Line Interface (CLI)
-Add a command line interface (`bin/improver-*`) when code is intended to be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction).
+Add a command line interface (`lib/improver/cli/<cli_name>.py`) to invoke plugins that can be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction). These CLIs are invoked using `bin/improver <cli-name>` (note that the CLI filename uses underscores, but the call to use the CLI uses hyphens).
 
 IMPROVER CLIs should conform to a load-process-save pattern of operation. Each CLI should include a main() function that handles user inputs, and a process() function that controls the desired processing.
 

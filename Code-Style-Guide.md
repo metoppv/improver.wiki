@@ -10,7 +10,6 @@
          * [Multiple returns](#multiple-returns)
       * [Plugins](#plugins)
          * [Docstrings](#docstrings)
-            * [Variable types](#variable-types)
          * [Constants](#constants)
          * [Variable Names](#variable-names)
          * [Plugin Example](#plugin-example)

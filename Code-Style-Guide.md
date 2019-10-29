@@ -33,6 +33,48 @@ Encapsulate non-trivial code in classes with unit tests in modules less than 100
 
 It is perfectly OK to write small pieces of functionality as self-contained functions rather than self-contained classes In general, if you find that you need more than one function to do what you want, put them in their own class.
 
+### Datatypes
+IMPROVER diagnostic data and coordinates are in general expected to conform to the following datatypes:
+
+        +-------------------------+-------------+
+        | Name                    | Datatype    |
+        +=========================+=============+
+        | data / probability      | np.float32  |
+        +-------------------------+-------------+
+        | projection_x_coordinate | np.float32  |
+        +-------------------------+-------------+
+        | projection_y_coordinate | np.float32  |
+        +-------------------------+-------------+
+        | time                    | np.int64    |
+        +-------------------------+-------------+
+        | forecast_reference_time | np.int64    |
+        +-------------------------+-------------+
+        | forecast_period         | np.int32    |
+        +-------------------------+-------------+
+
+In general, numerical data should be 32-bit (either float or int is acceptable), with the exception of absolute times, which cannot be handled with sufficient precision as 32-bit.  Absolute times are therefore handled as 64-bit integers, in units of "seconds since <reference time>".
+
+#### Avoiding 64-bit floats
+The Python float and numpy default is 64 bit floating point, which equates to 15 or 16 significant digits. This is way OTT for most of our problems, where e.g. temperature to the hundredth of a Kelvin or probabilities to 0.01 are good enough. Plugin code should avoid 64 bit quantities and arithmetic wherever possible and appropriate. 64 bit floating point is OK for example for Unix time values with non-integer seconds, but not for most physical quantities or probabilities.
+
+This means passing in `dtype=np.float32` to most numpy array constructor functions (e.g. `array`, `full`, `zeros`, `ones`, `arange`) and avoiding Python floating point numbers. You could use 'astype' to cast if your array is already 64 bit, but it is best for performance to try to track down 64 bit computation at the places it comes in.
+
+```python
+
+# Bad
+foo = (bar + baz) / 2.0  # 2.0 is float64, so even if bar and baz are float32 foo will come out float64.
+qux = np.ones((1, 2, 3))  # Default np array is float64.
+wibble = np.array([wobble, wubble])  # Even if wobble and wubble are float32, no dtype is given, so float64
+fred = float(garply)  # 'float' is 64 bit floating point
+
+# Good
+foo = (bar + baz) / np.float32(2.0)  # Or alternatively np.float32((bar + baz) / 2.0).
+qux = np.ones((1, 2, 3), dtype=np.float32)
+wibble = np.array([wobble, wubble], dtype=np.float32)
+fred = np.float32(garply)
+
+```
+
 ## Unit Testing
 Add unit tests for functions and methods of classes where reasonable.
 
@@ -164,27 +206,6 @@ If you are adding a constant and it is very specific to a particular piece of co
 
 ### Variable Names
 2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).
-
-### Avoiding 64-bit floats
-The Python float and numpy default is 64 bit floating point, which equates to 15 or 16 significant digits. This is way OTT for most of our problems, where e.g. temperature to the hundredth of a Kelvin or probabilities to 0.01 are good enough. Plugin code should avoid 64 bit quantities and arithmetic wherever possible and appropriate. 64 bit floating point is OK for example for Unix time values with non-integer seconds, but not for most physical quantities or probabilities.
-
-This means passing in `dtype=np.float32` to most numpy array constructor functions (e.g. `array`, `full`, `zeros`, `ones`, `arange`) and avoiding Python floating point numbers. You could use 'astype' to cast if your array is already 64 bit, but it is best for performance to try to track down 64 bit computation at the places it comes in.
-
-```python
-
-# Bad
-foo = (bar + baz) / 2.0  # 2.0 is float64, so even if bar and baz are float32 foo will come out float64.
-qux = np.ones((1, 2, 3))  # Default np array is float64.
-wibble = np.array([wobble, wubble])  # Even if wobble and wubble are float32, no dtype is given, so float64
-fred = float(garply)  # 'float' is 64 bit floating point
-
-# Good
-foo = (bar + baz) / np.float32(2.0)  # Or alternatively np.float32((bar + baz) / 2.0).
-qux = np.ones((1, 2, 3), dtype=np.float32)
-wibble = np.array([wobble, wubble], dtype=np.float32)
-fred = np.float32(garply)
-
-```
 
 ### Plugin Example
 

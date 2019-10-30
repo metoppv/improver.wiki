@@ -35,23 +35,23 @@ It is perfectly OK to write small pieces of functionality as self-contained func
 ### Datatypes
 IMPROVER diagnostic data and coordinates are in general expected to conform to the following datatypes:
 
-        +-------------------------+-------------+
-        | Name                    | Datatype    |
-        +=========================+=============+
-        | data / probability      | np.float32  |
-        +-------------------------+-------------+
-        | projection_x_coordinate | np.float32  |
-        +-------------------------+-------------+
-        | projection_y_coordinate | np.float32  |
-        +-------------------------+-------------+
-        | time                    | np.int64    |
-        +-------------------------+-------------+
-        | forecast_reference_time | np.int64    |
-        +-------------------------+-------------+
-        | forecast_period         | np.int32    |
-        +-------------------------+-------------+
+        +-------------------------------+-------------+
+        | Name                          | Datatype    |
+        +===============================+=============+
+        | diagnostic / probability data | np.float32  |
+        +-------------------------------+-------------+
+        | projection_x_coordinate       | np.float32  |
+        +-------------------------------+-------------+
+        | projection_y_coordinate       | np.float32  |
+        +-------------------------------+-------------+
+        | time                          | np.int64    |
+        +-------------------------------+-------------+
+        | forecast_reference_time       | np.int64    |
+        +-------------------------------+-------------+
+        | forecast_period               | np.int32    |
+        +-------------------------------+-------------+
 
-In general, numerical data should be 32-bit (either float or int is acceptable), with the exception of absolute times, which cannot be handled with sufficient precision as 32-bit.  Absolute times are therefore handled as 64-bit integers, in units of "seconds since <reference time>".
+In general, numerical data should be 32-bit (either float32 or int32 is acceptable), with the exception of absolute times, which cannot be handled with sufficient precision as 32-bit.  Absolute times are therefore handled as 64-bit integers, in units of "seconds since 1970-01-01 00:00:00".
 
 #### Avoiding 64-bit floats
 The Python float and numpy default is 64 bit floating point, which equates to 15 or 16 significant digits. This is way OTT for most of our problems, where e.g. temperature to the hundredth of a Kelvin or probabilities to 0.01 are good enough. Plugin code should avoid 64 bit quantities and arithmetic wherever possible and appropriate. 64 bit floating point is OK for example for Unix time values with non-integer seconds, but not for most physical quantities or probabilities.

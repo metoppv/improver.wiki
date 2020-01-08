@@ -404,11 +404,48 @@ Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-cod
 - Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
 
 ## Command Line Interface (CLI)
-Add a command line interface (`lib/improver/cli/<cli_name>.py`) to invoke plugins that can be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction). These CLIs are invoked using `bin/improver <cli-name>` (note that the CLI filename uses underscores, but the call to use the CLI uses hyphens).
+Add a command line interface (lib/improver/cli/<cli_name>.py) to invoke plugins that can be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction). These CLIs are invoked using `bin/improver <cli-name>` (note that the CLI filename uses underscores, but the call to use the CLI uses hyphens)
 
-IMPROVER CLIs should conform to a load-process-save pattern of operation. Each CLI should include a main() function that handles user inputs, and a process() function that controls the desired processing.
+IMPROVER CLIs should only have `from improver import cli` as the top level imports. Other imports are placed inside the function that uses them. This gives the benefit of a more rapid response to the command `bin/improver <cli-name> -h` when those other (often slow) imports are not needed.
 
-The main() function should include an ArgParser instance to gather user input and provide help, and should handle the loading of input files and the saving of output files. This main() function may handle IO errors, but any other validation of inputs/outputs should occur within the process method.
+Each CLI should have a process function. This will require a `@cli.clizefy` decorator to gain the functionality of clize.
+If you want the CLI to save a cube to disk, it will need the decorator `@cli.with_output`, this will mean on the command line, the `--output` flag can be used to specify an output path.
+
+To load the cubes, each cube argument will need a type. For a basic cube this will be `cube: cli.inputcube`. If there is a default argument to go with the typed variable, spaces are required around the `=` for example `weights: cli.inputcube = None`.
+There are other types which can be used such as: 
+- the python standards 
+  - `float`
+  - `int`
+  - `bool`
+- specific additions 
+  - `cli.inputcube`
+    - Where a string is given which is a path to a cube to load
+  - `cli.inputjson`
+    - Where a string is given which is a path to a json file to load
+  - `cli.comma_separated_list`
+    - This will convert the argument into that format and deal with error handling if no conversion is possible. 
+
+A complete list of local added variable types can be found by identifying all the `@value_converter` decorated functions in [cli/__init__.py](https://github.com/metoppv/improver/blob/master/lib/improver/cli/__init__.py).
+
+Arguments into the process function should start with the cubes. After all the cubes, there should be an argument of `*`, this separates the positional arguments from the keyword arguments.
+If you are loading a cube list of unspecified number of cubes ` *cubelist` will take all the cubes, load them and return them as a tuple.
+
+All arguments after the `*` will need to be given with keywords on the command line.
+
+Due to the use of `*`, required arguments can be used before and after the star.
+for example 
+```python
+from improver import cli
+@cli.clizefy
+def process(cube: cli.inputcube,
+            weights: cli.inputcube = None,
+            *,
+            coord_for_masking, 
+            radius: float = None)
+```
+The required arguments in this example are:
+- cube
+- coord_for_masking
 
 The process method takes as arguments the options provided by ArgParser, along with the loaded files. It is within this process method that any input validation or minor pre-processing of data is undertaken, as well as the principle action of invoking IMPROVER plugins. The process method should return the outputs that are to be saved out. The doc-string for the process method should largely mirror the help provided by ArgParser; this is with an eye to future refactoring where these two components are likely to be separated.
 

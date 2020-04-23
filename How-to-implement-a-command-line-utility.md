@@ -2,7 +2,7 @@
 
 ## What do you mean by command line utility?
 
-A `bin/improver-XXXXX` script that takes some options and/or arguments, invokes one or more plugins (classes) under `lib/improver/....`, and returns a result. For example, `bin/improver-nbhood` applies a neighbourhood processing plugin (currently under `lib/improver/nbhood.py`) to a cube loaded from an input filepath and dumps a new, neighbourhood-processed cube to the output filepath.
+A `bin/improver-XXXXX` script that takes some options and/or arguments, invokes one or more plugins (classes) under `improver/....`, and returns a result. For example, `bin/improver-nbhood` applies a neighbourhood processing plugin (currently under `improver/nbhood.py`) to a cube loaded from an input filepath and dumps a new, neighbourhood-processed cube to the output filepath.
 
 ## Plugin(s)
 
@@ -18,13 +18,9 @@ These should be under `bin/improver-XXXXXX` where `XXXXXX` is the name of the ut
 
 ## Command line testing
 
-Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `tests/improver-nbhood` for examples. These tests are written under the [BATS](https://github.com/sstephenson/bats) test framework, which is essentially decorated Bash.
+Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `improver_tests/acceptance` for examples. These tests are written using the [pytest](https://docs.pytest.org/en/latest/) test framework.
 
-Create a new subdirectory under `tests/` for your utility (e.g. `tests/improver-foobar/`).
-
-Underneath that subdirectory, you should have one test for the help option (to document the interface). You should be able to copy one of the existing tests from another utility and then modify it.
-
-You should also have at least one acceptance test (but don't go overboard). The point of acceptance tests is not to replicate the unit tests and test edge cases, but to provide reference test data to explain and test normal use of the script.
+The point of acceptance tests is to provide reference test data to explain and test normal use of the script.
 
 ### How to write an acceptance test
 

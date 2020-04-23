@@ -1,5 +1,3 @@
-# IMPROVER code style guide
-
    * [IMPROVER code style guide](#improver-code-style-guide)
       * [General style](#general-style)
          * [Modular code](#modular-code)
@@ -22,18 +20,42 @@
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
-## General style
+# Developer advice
+## General comments
+- IMPROVER uses a number of commonly used Python modules e.g. [numpy](https://numpy.org/), [scipy](https://www.scipy.org/). Additionally IMPROVER makes use of [Iris](https://scitools.org.uk/iris/docs/latest/index.html) for the in-memory data representation.
+- Aim for smaller methods with a single purpose.
+- Aim for fewer logical branches in each method to make it easier to test each route through the code and make it easier to maintain.
+- Aim for simpler process methods (see the plugin example below), preferably that just call other methods in the plugin.
+- Centralise functions that check input (i.e. checking input is a cube) so we only have to test them once.
+- Aim for simple plugins with better defined purposes.
+- Think about fixing metadata separately after main array manipulation (although there are cases where it may make sense to do it together, like when adding or removing dimensions).
+- Some things that could be functions, should be functions, rather than classes (if appropriate).
+- Use inline comments where functionality is not immediately obvious, eg where we do complex array or cube manipulation.  Consider the top level goal: that code should be readable to a non-expert developer.
+- Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
+- Ensure that functions and classes are unit tested and CLIs (command line interfaces) have acceptance tests.
+
+## Pull requests
+Smaller pull requests (low hundreds of lines) to the IMPROVER code base are preferred to larger ones (thousand lines or higher), if reasonably possible. Very large pull requests are difficult to review and can lead to mistakes - but are sometimes necessary or more efficient for ambitious changes.
+
+In general, developers should consider whether a change that is becoming large (> 800 lines) can be submitted as a series of smaller, self-contained PRs for more manageable review. Reviewers should use their discretion in requesting PRs to be broken down if larger than this.
+
+Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) suggests that for reviews to be effective reviewers should:
+* Take time over reviews: don't review faster than 500 lines of code per hour
+* Not review more than 400 lines of code at a time, or for more than one hour continuously
+
+# Code formatting
+
 In general, follow the very sensible [Google style guide](https://google.github.io/styleguide/pyguide.html).
 
 Code format should match that produced by the [black](https://github.com/psf/black) code formatter - this is checked as part of the test suite on Github Actions.
 Codacy will give you a mark based around `pylint` (with some caveats). A pylint score of >8 is OK, >9 is good - skip pylint-misled errors for e.g. numpy (e.g. with `pylint --extension-pkg-whitelist=numpy`).
 
-### Modular code
+## Modular code
 Encapsulate non-trivial code in classes with unit tests in modules less than 1000 lines (ideally). If it is a lot of related code (for example >2-3 modules at >2000 lines apiece), consider making a package of modules. This is especially true if you think that the code will grow later.
 
-It is perfectly OK to write small pieces of functionality as self-contained functions rather than self-contained classes In general, if you find that you need more than one function to do what you want, put them in their own class.
+It is perfectly OK to write small pieces of functionality as self-contained functions rather than self-contained classes. In general, if you find that you need more than one function to do what you want, put them in their own class.
 
-### Datatypes
+## Datatypes
 IMPROVER diagnostic data and coordinates are in general expected to conform to the following datatypes:
 
         +-------------------------------+-------------+
@@ -54,8 +76,8 @@ IMPROVER diagnostic data and coordinates are in general expected to conform to t
 
 In general, numerical data should be 32-bit (either float32 or int32 is acceptable), with the exception of absolute times, which cannot be handled with sufficient precision as 32-bit.  Absolute times are therefore handled as 64-bit integers, in units of "seconds since 1970-01-01 00:00:00".
 
-#### Avoiding 64-bit floats
-The Python float and numpy default is 64 bit floating point, which equates to 15 or 16 significant digits. This is way OTT for most of our problems, where e.g. temperature to the hundredth of a Kelvin or probabilities to 0.01 are good enough. Plugin code should avoid 64 bit quantities and arithmetic wherever possible and appropriate. 64 bit floating point is OK for example for Unix time values with non-integer seconds, but not for most physical quantities or probabilities.
+### Avoiding 64-bit floats
+The Python float and numpy default is 64 bit floating point, which equates to 15 or 16 significant digits. This is excessive for most of our problems, where e.g. temperature to the hundredth of a Kelvin or probabilities to 0.01 are good enough. Plugin code should avoid 64 bit quantities and arithmetic wherever possible and appropriate. 64 bit floating point is OK for example for Unix time values with non-integer seconds, but not for most physical quantities or probabilities.
 
 This means passing in `dtype=np.float32` to most numpy array constructor functions (e.g. `array`, `full`, `zeros`, `ones`, `arange`) and avoiding Python floating point numbers. You could use 'astype' to cast if your array is already 64 bit, but it is best for performance to try to track down 64 bit computation at the places it comes in.
 
@@ -75,102 +97,6 @@ fred = np.float32(garply)
 
 ```
 
-## Unit Testing
-Add unit tests for functions and methods of classes where reasonable.
-
-You should add a unit test if:
- * the logic in the function or method is not reasonably obvious from just looking at it, or
- * the code is not otherwise covered by unit tests
-
-You don't have to add unit tests for every function or method, including private ones, if the above is true.
-
-Unit tests can be annoying and take time to write, but they usually save time in the long run and help document the effect of your code.
-
-Unit tests should:
-1. Usually pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
-2. Use centralised test cube set-up utilities where possible.
-3. Consider the most likely uses of the plugin and ensure these are represented in the unit tests.
-4. Consider possible edge cases e.g. cubes with different input dimensions.
-5. Ensure the correct output is generated in good cases.
-6. Ensure exceptions are raised as required for bad cases.
-
-### Unit test structure
-
-Unit tests for classes should be in separate files, named as:
-
-`test_<class name in camel case>.py`
-
-These files for each Class should be in a sub-directory with the name of source file:
-
-`e.g. DayNightMask in utilities/solar.py --> tests/utilities/solar/test_DayNightMask.py`
-
-Each sub-directory must have a `__init__.py`
-
-Each function of the class should be tested in its own Test class:
-
-`class Test_< function name in lower snake case >()`
-
-Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
-
-`e.g. test_check_coordinate_without_forecast_period()`
-
-Tests for files containing functions external to classes should be in test files named for the source file:
-
-`e.g. utilities/cube_manipulation.py --> tests/utilities/test_cube_manipulation.py`
-
-The format thereafter should be the same as for functions found within classes:
-
-`e.g. class test_<function name in lower snake case>() etc.`
-
-In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
-
-
-Unit test methods should have a first line title in the docstring like this:
-
-```python
-"""Test the thing."""
-```
-
-rather than:
-
-```python
-"""
-Test the thing.
-"""
-```
-
-### Numpy arrays within unit tests
-
-Within unit tests, numpy arrays are often added to check that a plugin is generating the expected results. Within unit tests, the examples below indicate how to include numpy arrays, so that they're compatible with pep8 and pylint.
-
-Example 1. In this case, spaces have been removed compared to printing a numpy array with the default printing options.
-```python
-expected = np.array(
-    [[1., 1., 1., 1., 1.],
-     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
-     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
-     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
-     [1., 1., 1., 1., 1.]])
-```
-Example 2. It is also acceptable to pad floating point values with zeros, so that the numpy array will appear as a grid, which is often convenient for our usage.
-```python
-expected = np.array(
-    [[1.000000, 1.000000, 1.000000, 1.000000, 1.000000],
-     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
-     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
-     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
-     [1.000000, 1.000000, 1.000000, 1.000000, 1.000000]])
-```
-This padding can be achieved using the following lines to print a compatible numpy array: 
-```python
-np.set_printoptions(formatter={'float': lambda x: "{0:0.6f}".format(x)})
-print repr(expected)
-```
-
-### Multiple returns
-
-Having more than one return statement in a method or function - fine if they make the code easier to understand, e.g. by decreasing the necessary nesting.
-
 ## Plugins
 
 ### Docstrings
@@ -185,9 +111,9 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 * References: Link to available documentation.
 * Warns: Warnings raised.
 
-"Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See (https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
+"Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See [this StackOverflow question](https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
 
-#### Variable types
+### Variable types
 Within docstrings, when specifying a variable type, Python built-in data types can be used directly e.g.
 * int
 * float
@@ -202,7 +128,7 @@ The full name of the module is required, rather than an alias e.g. numpy rather 
 Some more examples of more complex variable types can be found in the [pandas docstring guide](https://python-sprints.github.io/pandas/guide/pandas_docstring.html#parameter-types). 
 
 ### Constants
-If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in lib/improver/constants.py.
+If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in improver/constants.py.
 
 ### Variable Names
 2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).
@@ -383,33 +309,12 @@ Helper functions or methods may live in one of several places. Where they should
 **Case 3:** A function used only within a single class.
 - Should be kept within the class; as a static method if it makes no use of self.
 
-## Pull requests
-Smaller pull requests (low hundreds of lines) to the IMPROVER code base are preferred to larger ones (thousand lines or higher), if reasonably possible. Very large pull requests are difficult to review and can lead to mistakes - but are sometimes necessary or more efficient for ambitious changes.
-
-In general, developers should consider whether a change that is becoming large (> 800 lines) can be submitted as a series of smaller, self-contained PRs for more manageable review. Reviewers should use their discretion in requesting PRs to be broken down if larger than this.
-
-Guidance (eg https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) suggests that for reviews to be effective reviewers should:
-* Take time over reviews: don't review faster than 500 lines of code per hour
-* Not review more than 400 lines of code at a time, or for more than one hour continuously
-
-## General advice to developers
-- Aim for smaller methods with a single purpose.
-- Aim for fewer logical branches in each method to make it easier to test each route through the code and make it easier to maintain.
-- Aim for simpler process methods, preferably that just call other methods in the plugin.
-- Centralise functions that check input (i.e. checking input is a cube) so we only have to test them once.
-- Aim for lower complexity scores in new code. (Scores will be added to the PRs.)
-- Aim for simple plugins with better defined purposes.
-- Think about fixing metadata separately after main array manipulation (although there are cases where it may make sense to do it together, like when adding or removing dimensions).
-- Some things that could be functions, should be functions, rather than classes (if appropriate).
-- Use inline comments where functionality is not immediately obvious, eg where we do complex array or cube manipulation.  Consider the top level goal: that code should be readable to a non-expert developer.
-- Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
-
 ## Command Line Interface (CLI)
-Add a command line interface (lib/improver/cli/<cli_name>.py) to invoke plugins that can be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction). These CLIs are invoked using `bin/improver <cli-name>` (note that the CLI filename uses underscores, but the call to use the CLI uses hyphens)
+Add a command line interface (improver/cli/<cli_name>.py) to invoke plugins that can be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction). These CLIs are invoked using `bin/improver <cli-name>` (note that the CLI filename uses underscores, but the call to use the CLI uses hyphens)
 
 IMPROVER CLIs should only have `from improver import cli` as the top level imports. Other imports are placed inside the function that uses them. This gives the benefit of a more rapid response to the command `bin/improver <cli-name> -h` when those other (often slow) imports are not needed.
 
-Each CLI should have a process function. This will require a `@cli.clizefy` decorator to gain the functionality of clize.
+Each CLI should have a process function. This will require a `@cli.clizefy` decorator to gain the functionality of [clize](https://clize.readthedocs.io/en/stable/).
 If you want the CLI to save a cube to disk, it will need the decorator `@cli.with_output`, this will mean on the command line, the `--output` flag can be used to specify an output path.
 
 To load the cubes, each cube argument will need a type. For a basic cube this will be `cube: cli.inputcube`. If there is a default argument to go with the typed variable, spaces are required around the `=` for example `weights: cli.inputcube = None`.
@@ -426,7 +331,7 @@ There are other types which can be used such as:
   - `cli.comma_separated_list`
     - This will convert the argument into that format and deal with error handling if no conversion is possible. 
 
-A complete list of local added variable types can be found by identifying all the `@value_converter` decorated functions in [cli/__init__.py](https://github.com/metoppv/improver/blob/master/lib/improver/cli/__init__.py).
+A complete list of local added variable types can be found by identifying all the `@value_converter` decorated functions in [cli/__init__.py](https://github.com/metoppv/improver/blob/master/improver/cli/__init__.py).
 
 Arguments into the process function should start with the cubes. After all the cubes, there should be an argument of `*`, this separates the positional arguments from the keyword arguments.
 If you are loading a cube list of unspecified number of cubes ` *cubelist` will take all the cubes, load them and return them as a tuple.
@@ -448,17 +353,119 @@ The required arguments in this example are:
 - cube
 - coord_for_masking
 
-The process method takes as arguments the options provided by ArgParser, along with the loaded files. It is within this process method that any input validation or minor pre-processing of data is undertaken, as well as the principle action of invoking IMPROVER plugins. The process method should return the outputs that are to be saved out. The doc-string for the process method should largely mirror the help provided by ArgParser; this is with an eye to future refactoring where these two components are likely to be separated.
+# Testing
+Unit tests test individual functions and classes by comparing the output from a function or class to the expected in-memory result. CLI (command line interface) acceptance tests use known good output files on disk for validating that the behaviour is as expected. In IMPROVER, GitHub Actions are used to run a series of tests on each pull request to ensure that the pull request meets the expected standards.
+Tests can be run from the top-level directory using bin/improver-tests or using [pytest](https://docs.pytest.org/en/latest/).  
 
-### CLI Acceptance Tests
-Command line interfaces (`bin/improver-*`) must be tested using BATS tests that should be added to the improver/tests directory. Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test using BATS to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
+## Unit Testing
+Add unit tests for functions and methods of classes where reasonable.
+
+You should add a unit test if:
+ * the logic in the function or method is not reasonably obvious from just looking at it, or
+ * the code is not otherwise covered by unit tests
+
+You don't have to add unit tests for every function or method, including private ones, if the above is true.
+
+Writing unit tests usually saves time in the long run and helps document the effect of your code.
+
+Unit tests should:
+1. Usually pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
+2. Use centralised test cube set-up utilities where possible.
+3. Consider the most likely uses of the plugin and ensure these are represented in the unit tests.
+4. Consider possible edge cases e.g. cubes with different input dimensions.
+5. Ensure the correct output is generated in good cases.
+6. Ensure exceptions are raised as required for bad cases.
+
+### Unit test structure
+
+Unit tests for classes should be in separate files, named as:
+
+`test_<class name in camel case>.py`
+
+These files for each Class should be in a sub-directory with the name of source file:
+
+`e.g. DayNightMask in utilities/solar.py --> tests/utilities/solar/test_DayNightMask.py`
+
+Each sub-directory must have a `__init__.py`
+
+Each function of the class should be tested in its own Test class:
+
+`class Test_< function name in lower snake case >()`
+
+Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
+
+`e.g. test_check_coordinate_without_forecast_period()`
+
+Tests for files containing functions external to classes should be in test files named for the source file:
+
+`e.g. utilities/cube_manipulation.py --> tests/utilities/test_cube_manipulation.py`
+
+#### Unittest tests
+
+The format thereafter should be the same as for functions found within classes:
+
+`e.g. class test_<function name in lower snake case>() etc.`
+
+In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
+
+#### Pytest tests
+New unit tests written in IMPROVER should use the pytest unit test style in preference. In pytest, all unit tests are written as functions. 
+
+Both unittest unit tests and pytest unit tests should have a first line title in the docstring like this:
+
+```python
+"""Test the thing."""
+```
+
+rather than:
+
+```python
+"""
+Test the thing.
+"""
+```
+
+### Numpy arrays within unit tests
+
+Within unit tests, numpy arrays are often added to check that a plugin is generating the expected results. Within unit tests, the examples below indicate how to include numpy arrays, so that they're compatible with pep8 and pylint.
+
+Example 1. In this case, spaces have been removed compared to printing a numpy array with the default printing options.
+```python
+expected = np.array(
+    [[1., 1., 1., 1., 1.],
+     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
+     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
+     [1., 0.88888889, 0.88888889, 0.88888889, 1.],
+     [1., 1., 1., 1., 1.]])
+```
+Example 2. It is also acceptable to pad floating point values with zeros, so that the numpy array will appear as a grid, which is often convenient for our usage.
+```python
+expected = np.array(
+    [[1.000000, 1.000000, 1.000000, 1.000000, 1.000000],
+     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
+     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
+     [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
+     [1.000000, 1.000000, 1.000000, 1.000000, 1.000000]])
+```
+This padding can be achieved using the following lines to print a compatible numpy array: 
+```python
+np.set_printoptions(formatter={'float': lambda x: "{0:0.6f}".format(x)})
+print repr(expected)
+```
+
+### Multiple returns
+
+Having more than one return statement in a method or function - fine if they make the code easier to understand, e.g. by decreasing the necessary nesting.
+
+## CLI Acceptance Tests
+Command line interfaces (`bin/improver-*`) must be tested using acceptance tests that should be added to the improver_tests/acceptance directory. Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
 
 ## Licence information
 The following licence information should be added to each new file:
 ```
 # -*- coding: utf-8 -*-
 # -----------------------------------------------------------------------------
-# (C) British Crown Copyright 2017 Met Office.
+# (C) British Crown Copyright 2017-2020 Met Office.
 # All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without

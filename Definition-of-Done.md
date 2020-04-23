@@ -4,7 +4,7 @@
  1) Meets [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide).
  1) All new functionality unit tested if it is reasonable to do so (i.e. if the code is anything other than obvious).
  1) CLI acceptance tests have been added if CLI has been added. The known good output (KGO) for these tests should be added and committed to the version controlled acceptance test repository (if accessible). Output should usually be 32 bit precision.
- 1) All tests pass (should be run locally using /bin/improver-tests as well as checking travis passes). Retrigger Travis before merging. See instructions here: https://github.com/metoppv/improver/wiki/Guidance-for-Reviewing-Code#before-merging
+ 1) All tests pass (should be run locally using /bin/improver-tests as well as checking all GitHub Actions tests pass). 
  1) Codacy GitHub check passes (if Codacy raises something unreasonable, ask for a tweak to be made to Codacy settings to allow it to pass)
  1) Known bugs fixed, or follow-on issues have been raised. Make sure the product owner is aware of any follow on tickets that have been raised.
  1) Reviewed by at least one person, but always at least 2 for serious non-bugfix changes.

@@ -1,21 +1,29 @@
-   * [IMPROVER code style guide](#improver-code-style-guide)
-      * [General style](#general-style)
-         * [Modular code](#modular-code)
-         * [Datatypes](#datatypes)
-      * [Unit Testing](#unit-testing)
-         * [Unit test structure](#unit-test-structure)
-         * [Numpy arrays within unit tests](#numpy-arrays-within-unit-tests)
-         * [Multiple returns](#multiple-returns)
+Table of Contents
+=================
+
+   * [Developer advice](#developer-advice)
+      * [General comments](#general-comments)
+      * [Pull requests](#pull-requests)
+   * [Code formatting](#code-formatting)
+      * [Modular code](#modular-code)
+      * [Datatypes](#datatypes)
+         * [Avoiding 64-bit floats](#avoiding-64-bit-floats)
       * [Plugins](#plugins)
          * [Docstrings](#docstrings)
+         * [Variable types](#variable-types)
          * [Constants](#constants)
          * [Variable Names](#variable-names)
          * [Plugin Example](#plugin-example)
          * [Helper Functions/Methods](#helper-functionsmethods)
-      * [Pull requests](#pull-requests)
-      * [General advice to developers](#general-advice-to-developers)
       * [Command Line Interface (CLI)](#command-line-interface-cli)
-         * [CLI Acceptance Tests](#cli-acceptance-tests)
+   * [Testing](#testing)
+      * [Unit Testing](#unit-testing)
+         * [Unit test structure](#unit-test-structure)
+            * [Unittest tests](#unittest-tests)
+            * [Pytest tests](#pytest-tests)
+         * [Numpy arrays within unit tests](#numpy-arrays-within-unit-tests)
+         * [Multiple returns](#multiple-returns)
+      * [CLI Acceptance Tests](#cli-acceptance-tests)
       * [Licence information](#licence-information)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
@@ -97,9 +105,9 @@ fred = np.float32(garply)
 
 ```
 
-## Plugins
+# Plugins
 
-### Docstrings
+## Docstrings
 
 These should follow PEP8 and PEP257 - examples are shown in the example plugin code below.
 
@@ -113,7 +121,7 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 
 "Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See [this StackOverflow question](https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
 
-### Variable types
+## Variable types
 Within docstrings, when specifying a variable type, Python built-in data types can be used directly e.g.
 * int
 * float
@@ -127,13 +135,13 @@ The full name of the module is required, rather than an alias e.g. numpy rather 
 
 Some more examples of more complex variable types can be found in the [pandas docstring guide](https://python-sprints.github.io/pandas/guide/pandas_docstring.html#parameter-types). 
 
-### Constants
+## Constants
 If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in improver/constants.py.
 
-### Variable Names
+## Variable Names
 2-letter variable names are OK if they are obvious quantities (e.g. `dx` or `dt`).
 
-### Plugin Example
+## Plugin Example
 
 Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 
 
@@ -297,7 +305,7 @@ def unnamed_return_example(cube):
     return cube.name()
 ```
 
-### Helper Functions/Methods
+## Helper Functions/Methods
 Helper functions or methods may live in one of several places. Where they should live depends on how they will be used.
 
 **Case 1:** A function used in more than one module.
@@ -309,7 +317,7 @@ Helper functions or methods may live in one of several places. Where they should
 **Case 3:** A function used only within a single class.
 - Should be kept within the class; as a static method if it makes no use of self.
 
-## Command Line Interface (CLI)
+# Command Line Interface (CLI)
 Add a command line interface (improver/cli/<cli_name>.py) to invoke plugins that can be used as a standalone utility or executable within a suite context (e.g. wind downscaling, neighbourhood processing, spot data extraction). These CLIs are invoked using `bin/improver <cli-name>` (note that the CLI filename uses underscores, but the call to use the CLI uses hyphens)
 
 IMPROVER CLIs should only have `from improver import cli` as the top level imports. Other imports are placed inside the function that uses them. This gives the benefit of a more rapid response to the command `bin/improver <cli-name> -h` when those other (often slow) imports are not needed.
@@ -460,7 +468,7 @@ Having more than one return statement in a method or function - fine if they mak
 ## CLI Acceptance Tests
 Command line interfaces (`bin/improver-*`) must be tested using acceptance tests that should be added to the improver_tests/acceptance directory. Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
 
-## Licence information
+# Licence information
 The following licence information should be added to each new file:
 ```
 # -*- coding: utf-8 -*-

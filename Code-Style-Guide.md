@@ -1,6 +1,3 @@
-Table of Contents
-=================
-
    * [Developer advice](#developer-advice)
       * [General comments](#general-comments)
       * [Pull requests](#pull-requests)
@@ -8,14 +5,14 @@ Table of Contents
       * [Modular code](#modular-code)
       * [Datatypes](#datatypes)
          * [Avoiding 64-bit floats](#avoiding-64-bit-floats)
-      * [Plugins](#plugins)
-         * [Docstrings](#docstrings)
-         * [Variable types](#variable-types)
-         * [Constants](#constants)
-         * [Variable Names](#variable-names)
-         * [Plugin Example](#plugin-example)
-         * [Helper Functions/Methods](#helper-functionsmethods)
-      * [Command Line Interface (CLI)](#command-line-interface-cli)
+   * [Plugins](#plugins)
+      * [Docstrings](#docstrings)
+      * [Variable types](#variable-types)
+      * [Constants](#constants)
+      * [Variable Names](#variable-names)
+      * [Plugin Example](#plugin-example)
+      * [Helper Functions/Methods](#helper-functionsmethods)
+   * [Command Line Interface (CLI)](#command-line-interface-cli)
    * [Testing](#testing)
       * [Unit Testing](#unit-testing)
          * [Unit test structure](#unit-test-structure)
@@ -24,7 +21,7 @@ Table of Contents
          * [Numpy arrays within unit tests](#numpy-arrays-within-unit-tests)
          * [Multiple returns](#multiple-returns)
       * [CLI Acceptance Tests](#cli-acceptance-tests)
-      * [Licence information](#licence-information)
+   * [Licence information](#licence-information)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 

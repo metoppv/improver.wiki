@@ -40,7 +40,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 - Ensure that functions and classes are unit tested and CLIs (command line interfaces) have acceptance tests.
 
 ## Pull requests
-Smaller pull requests (low hundreds of lines) to the IMPROVER code base are preferred to larger ones (thousand lines or higher), if reasonably possible. Very large pull requests are difficult to review and can lead to mistakes - but are sometimes necessary or more efficient for ambitious changes.
+Smaller pull requests (low hundreds of lines) to the IMPROVER code base are preferred to larger ones (thousand lines or higher), if reasonably possible. Very large pull requests are difficult to review and can lead to mistakes - but are sometimes necessary for more efficient or ambitious changes.
 
 In general, developers should consider whether a change that is becoming large (> 800 lines) can be submitted as a series of smaller, self-contained PRs for more manageable review. Reviewers should use their discretion in requesting PRs to be broken down if larger than this.
 

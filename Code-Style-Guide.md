@@ -490,11 +490,17 @@ pytest -m acc
 ### Updating acceptance test data
 
 Updating acceptance test data is controlled by the `RECREATE_KGO` environment variable.
+
+The checksum test `improver_tests/acceptance/test_checksums.py` will detect addition and deletion of acceptance test data files, as well as changes to file contents.
+`RECREATE_KGO` needs to be set in order to update the checksum file, even if only input data is being updated. 
+
 ```sh
 export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
 # Define path for new KGO files
 export RECREATE_KGO=/path/to/new/kgos
-# Run the checksum test to pick up any modified input files and update the checksum file
+# Run the checksum test to pick up any modified input files and update the checksum file.
+# This test will initially produce a fail result due to the existing checksum file being out of date.
+# However, that initial run will update the checksum file and subsequent re-runs of the same test should pass.
 pytest improver_tests/acceptance/test_checksums.py
 # Run the tests that will produce differing output
 pytest -m acc -k combine

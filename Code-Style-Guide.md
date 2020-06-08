@@ -21,6 +21,8 @@
          * [Numpy arrays within unit tests](#numpy-arrays-within-unit-tests)
          * [Multiple returns](#multiple-returns)
       * [CLI Acceptance Tests](#cli-acceptance-tests)
+         * [Running acceptance tests](#running-acceptance-tests)
+         * [Updating acceptance test data](#updating-acceptance-test-data)
    * [Licence information](#licence-information)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
@@ -108,7 +110,7 @@ fred = np.float32(garply)
 
 These should follow PEP8 and PEP257 - examples are shown in the example plugin code below.
 
-Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation building, a number of [docstring section headers](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/index.html#docstring-sections) are supported. Favoured docstring section headers are: 
+Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation building, a number of [docstring section headers](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/index.html#docstring-sections) are supported. Favoured docstring section headers are:
 * Args: Compulsory arguments.
 * Keyword Args : Keyword arguments.
 * Raises: Exceptions raised.
@@ -130,7 +132,7 @@ In order for variable types to link correctly within [readthedocs](http://improv
 * datatime.datetime
 The full name of the module is required, rather than an alias e.g. numpy rather than np.
 
-Some more examples of more complex variable types can be found in the [pandas docstring guide](https://python-sprints.github.io/pandas/guide/pandas_docstring.html#parameter-types). 
+Some more examples of more complex variable types can be found in the [pandas docstring guide](https://python-sprints.github.io/pandas/guide/pandas_docstring.html#parameter-types).
 
 ## Constants
 If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in improver/constants.py.
@@ -140,7 +142,7 @@ If you are adding a constant and it is very specific to a particular piece of co
 
 ## Plugin Example
 
-Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object. 
+Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object.
 
 ```python
 """ module for MyPlugin. """
@@ -323,18 +325,18 @@ Each CLI should have a process function. This will require a `@cli.clizefy` deco
 If you want the CLI to save a cube to disk, it will need the decorator `@cli.with_output`, this will mean on the command line, the `--output` flag can be used to specify an output path.
 
 To load the cubes, each cube argument will need a type. For a basic cube this will be `cube: cli.inputcube`. If there is a default argument to go with the typed variable, spaces are required around the `=` for example `weights: cli.inputcube = None`.
-There are other types which can be used such as: 
-- the python standards 
+There are other types which can be used such as:
+- the python standards
   - `float`
   - `int`
   - `bool`
-- specific additions 
+- specific additions
   - `cli.inputcube`
     - Where a string is given which is a path to a cube to load
   - `cli.inputjson`
     - Where a string is given which is a path to a json file to load
   - `cli.comma_separated_list`
-    - This will convert the argument into that format and deal with error handling if no conversion is possible. 
+    - This will convert the argument into that format and deal with error handling if no conversion is possible.
 
 A complete list of local added variable types can be found by identifying all the `@value_converter` decorated functions in [cli/__init__.py](https://github.com/metoppv/improver/blob/master/improver/cli/__init__.py).
 
@@ -344,14 +346,14 @@ If you are loading a cube list of unspecified number of cubes ` *cubelist` will 
 All arguments after the `*` will need to be given with keywords on the command line.
 
 Due to the use of `*`, required arguments can be used before and after the star.
-for example 
+for example
 ```python
 from improver import cli
 @cli.clizefy
 def process(cube: cli.inputcube,
             weights: cli.inputcube = None,
             *,
-            coord_for_masking, 
+            coord_for_masking,
             radius: float = None)
 ```
 The required arguments in this example are:
@@ -360,7 +362,7 @@ The required arguments in this example are:
 
 # Testing
 Unit tests test individual functions and classes by comparing the output from a function or class to the expected in-memory result. CLI (command line interface) acceptance tests use known good output files on disk for validating that the behaviour is as expected. In IMPROVER, GitHub Actions are used to run a series of tests on each pull request to ensure that the pull request meets the expected standards.
-Tests can be run from the top-level directory using bin/improver-tests or using [pytest](https://docs.pytest.org/en/latest/).  
+Tests can be run from the top-level directory using bin/improver-tests or using [pytest](https://docs.pytest.org/en/latest/).
 
 ## Unit Testing
 Add unit tests for functions and methods of classes where reasonable.
@@ -375,7 +377,7 @@ Writing unit tests usually saves time in the long run and helps document the eff
 
 Unit tests should:
 1. Usually pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
-2. Use centralised test cube set-up utilities where possible.
+2. Use centralised test [cube set-up utilities](https://github.com/metoppv/improver/blob/master/improver_tests/set_up_test_cubes.py) where possible.
 3. Consider the most likely uses of the plugin and ensure these are represented in the unit tests.
 4. Consider possible edge cases e.g. cubes with different input dimensions.
 5. Ensure the correct output is generated in good cases.
@@ -414,7 +416,7 @@ The format thereafter should be the same as for functions found within classes:
 In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
 
 #### Pytest tests
-New unit tests written in IMPROVER should use the pytest unit test style in preference. In pytest, all unit tests are written as functions. 
+New unit tests written in IMPROVER should use the pytest unit test style in preference. In pytest, all unit tests are written as functions.
 
 Both unittest unit tests and pytest unit tests should have a first line title in the docstring like this:
 
@@ -452,7 +454,7 @@ expected = np.array(
      [1.000000, 0.888889, 0.888889, 0.888889, 1.000000],
      [1.000000, 1.000000, 1.000000, 1.000000, 1.000000]])
 ```
-This padding can be achieved using the following lines to print a compatible numpy array: 
+This padding can be achieved using the following lines to print a compatible numpy array:
 ```python
 np.set_printoptions(formatter={'float': lambda x: "{0:0.6f}".format(x)})
 print repr(expected)
@@ -463,7 +465,46 @@ print repr(expected)
 Having more than one return statement in a method or function - fine if they make the code easier to understand, e.g. by decreasing the necessary nesting.
 
 ## CLI Acceptance Tests
-Command line interfaces (`bin/improver-*`) must be tested using acceptance tests that should be added to the improver_tests/acceptance directory. Testing should have reference acceptance tests (at least within the core team's building). This consists of a reference NetCDF input file and a 'known good output' NetCDF output file. Add a test to take an input file, transform and save an output file, and compare to the known good output file. The test should skip if the input file is not available. See other CLI tests.
+
+Command line interfaces (in improver/cli/\*.py) must be tested using acceptance tests (in improver_tests/acceptance/test_\*.py).
+These acceptance tests consist of reference NetCDF input files and a 'known good output' (KGO) NetCDF output file.
+
+The input and output files are identified by checksums listed in [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS).
+Changes to the checksum file in the code repository identify when changes are made to the code requiring corresponding changes to the data files.
+These files are maintained internally in a Met Office repository, with the directory structure being based on the CLI plugin names.
+
+Contact a [Met Office IMPROVER contributor](https://github.com/metoppv/improver/commits/master) to arrange for a copy of the acceptance test input and output files.
+Minimising the usage of input and output data files is desirable in the future, as described in issue [#1218](https://github.com/metoppv/improver/issues/1218).
+
+### Running acceptance tests
+
+The path to the acceptance test data is set using the `IMPROVER_ACC_TEST_DIR` environment variable.
+Acceptance tests will be skipped if this environment variable is not defined.
+
+```sh
+export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
+# Use pytest marker to run only the acceptance tests
+pytest -m acc
+```
+
+### Updating acceptance test data
+
+Updating acceptance test data is controlled by the `RECREATE_KGO` environment variable.
+```sh
+export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
+# Define path for new KGO files
+export RECREATE_KGO=/path/to/new/kgos
+# Run the checksum test to pick up any modified input files and update the checksum file
+pytest improver_tests/acceptance/test_checksums.py
+# Run the tests that will produce differing output
+pytest -m acc -k combine
+# Run the checksum test to pick up any modified output files and update the checksum file
+pytest improver_tests/acceptance/test_checksums.py
+```
+
+Updating acceptance test data should not be used as a lazy way of making tests work.
+Even when large numbers of files need to be changed, it is important that only the specific files are changed rather than blindly replacing all KGOs.
+The updated KGO files should be inspected manually to ensure the changes are as expected.
 
 # Licence information
 The following licence information should be added to each new file:

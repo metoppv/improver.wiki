@@ -16,8 +16,6 @@
    * [Testing](#testing)
       * [Unit Testing](#unit-testing)
          * [Unit test structure](#unit-test-structure)
-            * [Unittest tests](#unittest-tests)
-            * [Pytest tests](#pytest-tests)
          * [Numpy arrays within unit tests](#numpy-arrays-within-unit-tests)
          * [Multiple returns](#multiple-returns)
       * [CLI Acceptance Tests](#cli-acceptance-tests)

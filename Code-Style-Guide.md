@@ -400,13 +400,13 @@ Unit tests for classes should be in separate files, named as:
 
 These files for each Class should be in a sub-directory with the name of source file:
 
-`e.g. DayNightMask in utilities/solar.py --> tests/utilities/solar/test_DayNightMask.py`
+`e.g. DayNightMask in utilities/solar.py --> improver_tests/utilities/solar/test_DayNightMask.py`
 
 Each sub-directory must have a `__init__.py`
 
 Tests for files containing functions external to classes should be in test files named for the source file:
 
-`e.g. utilities/cube_manipulation.py --> tests/utilities/test_cube_manipulation.py`
+`e.g. utilities/spatial.py --> improver_tests/utilities/test_spatial.py`
 
 
 New unit test in IMPROVER should be written adhering to pytest style. These include:

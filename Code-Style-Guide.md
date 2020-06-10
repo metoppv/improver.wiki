@@ -132,7 +132,22 @@ In order for variable types to link correctly within [readthedocs](http://improv
 * datatime.datetime
 The full name of the module is required, rather than an alias e.g. numpy rather than np.
 
-Some more examples of more complex variable types can be found in the [pandas docstring guide](https://python-sprints.github.io/pandas/guide/pandas_docstring.html#parameter-types).
+When a method returns multiple variables (example 1 below), or a variable whose internal structure is non-trivial (example 2 below), this should be documented using the mypy syntax that is used for type-hinting.
+
+Example 1:
+```
+    Returns:                                                                
+        Tuple[numpy.ndarray, numpy.ndarray]:                                
+            Tuple containing the modified data arrays for A and B.
+```
+Example 2:
+```
+    Returns:
+        Dict[pathlib.Path, str]:
+            Dict with keys being relative paths and values being hexadecimal checksums
+```
+
+Further examples of this syntax can be [found here](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html).
 
 ## Constants
 If you are adding a constant and it is very specific to a particular piece of code, include it in that code (example: Von Karman's constant for wind downscaling). If it could apply to more than one piece of code (e.g. G - gravitational constant) then put it in improver/constants.py.
@@ -170,10 +185,6 @@ class MyPlugin(object):
         """
         self.simple_variable = simple_variable
 
-    def __repr__(self):
-        """Docstring to describe the repr."""
-        return "<MyPlugin: simple_variable={0}>".format(self.simple_variable)
-
     @staticmethod
     def my_static_method(cube, multiplier=2):
         """Description of what my_static_method is trying to do.
@@ -181,13 +192,12 @@ class MyPlugin(object):
         Args:
             cube (iris.cube.Cube):
                 An example cube for processing by my_static_method.
-
-        Keyword Args:
-            multiplier (int):
-                An example multiplicative keyword argument variable.
+            multiplier (Optional[int]):
+                An argument with a default value, making it an
+                optional argument.
 
         Returns:
-            new_cube (iris.cube.Cube):
+            iris.cube.Cube:
                 Output cube after manipulation.
 
         """
@@ -204,30 +214,36 @@ class MyPlugin(object):
                 An example cube for processing.
 
         Returns:
-            (tuple): tuple containing
-
-                **max_value** (float) - Max value of the cube data.
-
-                **min_value** (float) - Min value of the cube data.
+            Tuple[float, float]:
+                Tuple containing the max and min values of the cube data.
 
         """
         max_value = cube.data.max()
         min_value = cube.data.min()
         return max_value, min_value
 
-    def my_method(self):
+    def _my_private_method(cube):
+        """Description of what _my_private_method is trying to do.
+
+        As this is a private method, taking only an argument already
+        defined in the doc-string of the calling method, we do not
+        need to define the input argument again.
+
+        Returns:
+            str:
+                The name of the diagnostic within the cube.
+
+        """
+        return cube.name()
+
+    def my_method(self, multiplier):
         """Description of what my_method is trying to do.
 
         This method uses the instance of the class, and therefore
         shouldn't be a static method.
 
-        An underscore at the start of this method name
-        indicates that it is a private function
-        i.e. it is not accessed outside of this class.
-        A private function will not appear in the documentation.
-
         Returns:
-            updated_simple_variable (float):
+            float:
                 Output cube after manipulation.
 
         Raises:
@@ -273,7 +289,7 @@ class MyPlugin(object):
                 An example cube for processing.
 
         Returns:
-            new_cube (iris.cube.Cube):
+            iris.cube.Cube:
                 Output cube after multiplying the input cube by the
                 simple variable.
 
@@ -287,21 +303,6 @@ class MyPlugin(object):
             new_simple_variable = self.my_method()
             new_cube = cube * new_simple_variable
         return new_cube
-
-def unnamed_return_example(cube):
-    """Description of what's being done. (This example
-    demonstrates how to set the return type when returning
-    something without a name.)
-
-    Args:
-        cube (iris.cube.Cube):
-            An example cube for processing.
-
-    Returns:
-        string:
-            The name of the input cube.
-    """
-    return cube.name()
 ```
 
 ## Helper Functions/Methods

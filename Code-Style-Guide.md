@@ -406,30 +406,19 @@ These files for each Class should be in a sub-directory with the name of source 
 
 Each sub-directory must have a `__init__.py`
 
-Each function of the class should be tested in its own Test class:
-
-`class Test_< function name in lower snake case >()`
-
-Each test of the function should have a descriptive name preceded by “test_”, where long names in excess of pylint’s recommendations are acceptable for clarity:
-
-`e.g. test_check_coordinate_without_forecast_period()`
-
 Tests for files containing functions external to classes should be in test files named for the source file:
 
 `e.g. utilities/cube_manipulation.py --> tests/utilities/test_cube_manipulation.py`
 
-#### Unittest tests
 
-The format thereafter should be the same as for functions found within classes:
+New unit test in IMPROVER should be written adhering to pytest style. These include:
+* no test classes
+* tests are written as functions
+* test data is provided by fixtures
 
-`e.g. class test_<function name in lower snake case>() etc.`
+Many existing tests use a different approach, but these will slowly be migrated towards this format over time.
 
-In cases where a source file contains both classes and independent functions, the tests should be divided so as to adhere to the above structure (e.g. each class gets a test file, and all other standalone functions are tested in a single test file named for the source file that contains them).
-
-#### Pytest tests
-New unit tests written in IMPROVER should use the pytest unit test style in preference. In pytest, all unit tests are written as functions.
-
-Both unittest unit tests and pytest unit tests should have a first line title in the docstring like this:
+All unit tests should have a first line title in the docstring like this:
 
 ```python
 """Test the thing."""

@@ -110,6 +110,8 @@ fred = np.float32(garply)
 
 These should follow PEP8 and PEP257 - examples are shown in the example plugin code below.
 
+Note that private methods do not always required complete doc-strings, particularly if their behaviour is very obvious and the arguments to the method have been defined in other doc-strings. However, if the private method is complex, or arguments are being passed in that have not been defined elsewhere, a doc-string is advisable. If any argument needs defining for a private method, all arguments to that method should be defined in its docstring to avoid partial information.
+
 Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation building, a number of [docstring section headers](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/index.html#docstring-sections) are supported. Favoured docstring section headers are:
 * Args: Compulsory arguments.
 * Keyword Args : Keyword arguments.
@@ -132,7 +134,9 @@ In order for variable types to link correctly within [readthedocs](http://improv
 * datatime.datetime
 The full name of the module is required, rather than an alias e.g. numpy rather than np.
 
-When a method returns multiple variables (example 1 below), or a variable whose internal structure is non-trivial (example 2 below), this should be documented using the mypy syntax that is used for type-hinting.
+When defining variables with non-trivial shapes (e.g. arrays, cubes), if useful information about the shape of these variables can be included, it should be.
+
+When the method returns multiple variables (example 1 below), or a variable whose internal structure is non-trivial (example 2 below), this should be documented using the mypy syntax. This is also the case for complex structured passed as input arguments (example 3 below). This structure is not currently used throughout IMPROVER, but will be adopted over time.
 
 Example 1:
 ```
@@ -146,6 +150,12 @@ Example 2:
         Dict[pathlib.Path, str]:
             Dict with keys being relative paths and values being hexadecimal checksums
 ```
+Example 3:
+```
+    Args:
+        structured_input (Dict[pathlib.Path, str]):
+            Dict with keys being relative paths and values being hexadecimal checksums
+```
 
 Further examples of this syntax can be [found here](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html).
 
@@ -157,7 +167,7 @@ If you are adding a constant and it is very specific to a particular piece of co
 
 ## Plugin Example
 
-Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). All plugins should have a `__repr__` method, which should return a printable representation of the object.
+Plugins (classes) should be an example of a non-trivial algorithm or set of algorithms for a particular purpose. They should be set up via the `__init__` method and then invoked on a particular iris Cube `cube` using a `process` method - e.g. using `process(cube)`. See e.g. [BasicThreshold](https://github.com/metoppv/improver/blob/master/lib/improver/threshold.py) class. In some limited cases an iris `CubeList` may be preferable. Avoid writing code that can do both. Class names use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) whilst variable names and method names use [snake_case](https://en.wikipedia.org/wiki/Snake_case). `__repr__` methods are not required, though they may be found in existing code.
 
 ```python
 """ module for MyPlugin. """

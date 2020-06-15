@@ -1,52 +1,42 @@
-# How to implement an IMPROVER command line utility
+## What is an IMPROVER CLI?
 
-## What do you mean by command line utility?
+An IMPROVER command line interface (CLI) is a Python module located in `improver/cli` that uses [clize](https://github.com/epsy/clize) to provide both a command line interface and a Python function interface.
+Clize automatically handles command line argument parsing, errors and help, including generated `--help` text based on the Python docstring.
 
-A `bin/improver-XXXXX` script that takes some options and/or arguments, invokes one or more plugins (classes) under `improver/....`, and returns a result. For example, `bin/improver-nbhood` applies a neighbourhood processing plugin (currently under `improver/nbhood.py`) to a cube loaded from an input filepath and dumps a new, neighbourhood-processed cube to the output filepath.
+When called as a Python function, input and output are via [Iris](https://github.com/SciTools/iris) cubes.
+When run from the command line, input and output are via netCDF files which are loaded and saved by Iris. These netCDF files contain a single cube with an ensemble-CDF related dimension as the first dimension - one of realization, percentiles, or probability over thresholds.
 
-## Plugin(s)
+IMPROVER CLI utilities invoke one or more plugin classes and produce a result.
+For example, `improver/cli/nbhood.py` applies a neighbourhood processing plugin using code from `improver/nbhood.py`.
 
-Python classes with unit tests:
+## IMPROVER plugins
 
-See https://github.com/metoppv/improver/wiki/Code-Style-Guide#plugins
-
-These should normally take Iris cubes as input and output. To obtain Iris cubes from somewhere, you need a command line utility.
-
-## Command line utility
-
-These should be under `bin/improver-XXXXXX` where `XXXXXX` is the name of the utility (e.g. `nbhood`, `threshold`, `ecc`). They should have sensible options and or arguments. When they deal with model data (as opposed to e.g. ancillary files) they should expect NetCDF containing a single cube with an ensemble-CDF related dimension as the first dimension - one of realization, percentiles, or probability over thresholds.
+Plugins are Python classes with unit tests. See the [code style guide](https://github.com/metoppv/improver/wiki/Code-Style-Guide#plugins) section on plugins for more information.
 
 ## Command line testing
 
-Command line utilities should have tests, both to test the interface and to run a couple of realistic acceptance tests. See e.g. the tests under `improver_tests/acceptance` for examples. These tests are written using the [pytest](https://docs.pytest.org/en/latest/) test framework.
+IMPROVER CLIs should have corresponding acceptance tests located in `improver_tests/acceptance`.
+These tests are written using the [pytest](https://docs.pytest.org/en/latest/) test framework.
 
-The point of acceptance tests is to provide reference test data to explain and test normal use of the script.
+The point of acceptance tests is to provide reference test data to explain and test normal use of the CLI.
+These acceptance tests consist of reference NetCDF input files and a 'known good output' (KGO) NetCDF output file.
 
-### How to write an acceptance test
+See the [Running at your site](https://github.com/metoppv/improver/wiki/Running-at-your-site#test-suite) page for information on how to run the acceptance tests.
 
-Look at some of the existing acceptance tests for inspiration and figure out which command you will run, and the input file you would like to use.
+## Acceptance test checksums
 
-Make sure acceptance tests data directory is set up at your site (see https://github.com/metoppv/improver/wiki/Running-at-your-site), or your copy of it, with the correct `IMPROVER_ACC_TEST_DIR` environment variable set up to override the default. 
+The input and output files are identified by checksums listed in [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS).
+Changes to the checksum file in the code repository identify when changes are made to the code requiring corresponding changes to the data files.
+The acceptance test data files are maintained internally in a Met Office repository, with the directory structure being based on the CLI plugin names.
 
-Create a new subdirectory in that directory corresponding to the name of your utility minus the `improver-` prefix (e.g. `nbhood` for `improver-nbhood`. Create another subdirectory underneath that for the name of the test (e.g. `basic` for `02-basic.bats`). You should then create an `input.nc` file under there and then generate a `kgo.nc` file there using the same command you will test with.
-
-### Running acceptance tests
-
-The path to the acceptance test data is set using the `IMPROVER_ACC_TEST_DIR` environment variable.
-Acceptance tests will be skipped if this environment variable is not defined.
-
-```sh
-export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
-# Use pytest marker to run only the acceptance tests
-pytest -m acc
-```
+Minimising the usage of input and output data files is desirable in the future, as described in issue [#1218](https://github.com/metoppv/improver/issues/1218).
 
 ### Updating acceptance test data
 
 Updating acceptance test data is controlled by the `RECREATE_KGO` environment variable.
 
 The checksum test `improver_tests/acceptance/test_checksums.py` will detect addition and deletion of acceptance test data files, as well as changes to file contents.
-`RECREATE_KGO` needs to be set in order to update the checksum file, even if only input data is being updated. 
+`RECREATE_KGO` needs to be set in order to update the checksum file, even if only input data is being updated.
 Tests will not run unless the initial checksum is correct - hence if new input data has been added, the checksum file must be updated before new output can be generated (if doing so via pytest).
 
 ```sh
@@ -62,3 +52,7 @@ pytest -m acc -k combine
 # Run the checksum test to pick up any modified output files and update the checksum file
 pytest improver_tests/acceptance/test_checksums.py
 ```
+
+Updating acceptance test data should not be used as a lazy way of making tests work.
+Even when large numbers of files need to be changed, it is important that only the specific files are changed rather than blindly replacing all KGOs.
+The updated KGO files should be inspected manually to ensure the changes are as expected.

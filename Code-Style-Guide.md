@@ -18,9 +18,7 @@
          * [Unit test structure](#unit-test-structure)
          * [Numpy arrays within unit tests](#numpy-arrays-within-unit-tests)
          * [Multiple returns](#multiple-returns)
-      * [CLI Acceptance Tests](#cli-acceptance-tests)
-         * [Running acceptance tests](#running-acceptance-tests)
-         * [Updating acceptance test data](#updating-acceptance-test-data)
+      * [CLI acceptance tests](#cli-acceptance-tests)
    * [Licence information](#licence-information)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
@@ -138,8 +136,8 @@ When the method returns multiple variables (example 1 below), or a variable whos
 
 Example 1:
 ```
-    Returns:                                                                
-        Tuple[numpy.ndarray, numpy.ndarray]:                                
+    Returns:
+        Tuple[numpy.ndarray, numpy.ndarray]:
             Tuple containing the modified data arrays for A and B.
 ```
 Example 2:
@@ -462,54 +460,9 @@ print repr(expected)
 
 Having more than one return statement in a method or function - fine if they make the code easier to understand, e.g. by decreasing the necessary nesting.
 
-## CLI Acceptance Tests
+## CLI acceptance tests
 
-Command line interfaces (in improver/cli/\*.py) must be tested using acceptance tests (in improver_tests/acceptance/test_\*.py).
-These acceptance tests consist of reference NetCDF input files and a 'known good output' (KGO) NetCDF output file.
-
-The input and output files are identified by checksums listed in [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS).
-Changes to the checksum file in the code repository identify when changes are made to the code requiring corresponding changes to the data files.
-These files are maintained internally in a Met Office repository, with the directory structure being based on the CLI plugin names.
-
-Contact a [Met Office IMPROVER contributor](https://github.com/metoppv/improver/commits/master) to arrange for a copy of the acceptance test input and output files.
-Minimising the usage of input and output data files is desirable in the future, as described in issue [#1218](https://github.com/metoppv/improver/issues/1218).
-
-### Running acceptance tests
-
-The path to the acceptance test data is set using the `IMPROVER_ACC_TEST_DIR` environment variable.
-Acceptance tests will be skipped if this environment variable is not defined.
-
-```sh
-export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
-# Use pytest marker to run only the acceptance tests
-pytest -m acc
-```
-
-### Updating acceptance test data
-
-Updating acceptance test data is controlled by the `RECREATE_KGO` environment variable.
-
-The checksum test `improver_tests/acceptance/test_checksums.py` will detect addition and deletion of acceptance test data files, as well as changes to file contents.
-`RECREATE_KGO` needs to be set in order to update the checksum file, even if only input data is being updated. 
-Tests will not run unless the initial checksum is correct - hence if new input data has been added, the checksum file must be updated before new output can be generated (if doing so via pytest).
-
-```sh
-export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
-# Define path for new KGO files
-export RECREATE_KGO=/path/to/new/kgos
-# Run the checksum test to pick up any modified input files and update the checksum file.
-# This test will initially produce a fail result due to the existing checksum file being out of date.
-# However, that initial run will update the checksum file and subsequent re-runs of the same test should pass.
-pytest improver_tests/acceptance/test_checksums.py
-# Run the tests that will produce differing output
-pytest -m acc -k combine
-# Run the checksum test to pick up any modified output files and update the checksum file
-pytest improver_tests/acceptance/test_checksums.py
-```
-
-Updating acceptance test data should not be used as a lazy way of making tests work.
-Even when large numbers of files need to be changed, it is important that only the specific files are changed rather than blindly replacing all KGOs.
-The updated KGO files should be inspected manually to ensure the changes are as expected.
+See the [How to implement a command line utility](https://github.com/metoppv/improver/wiki/How-to-implement-a-command-line-utility) wiki page.
 
 # Licence information
 The following licence information should be added to each new file:

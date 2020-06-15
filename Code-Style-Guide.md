@@ -491,6 +491,7 @@ Updating acceptance test data is controlled by the `RECREATE_KGO` environment va
 
 The checksum test `improver_tests/acceptance/test_checksums.py` will detect addition and deletion of acceptance test data files, as well as changes to file contents.
 `RECREATE_KGO` needs to be set in order to update the checksum file, even if only input data is being updated. 
+Tests will not run unless the initial checksum is correct - hence if new input data has been added, the checksum file must be updated before new output can be generated (if doing so via pytest).
 
 ```sh
 export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data

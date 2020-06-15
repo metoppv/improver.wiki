@@ -62,7 +62,3 @@ pytest -m acc -k combine
 # Run the checksum test to pick up any modified output files and update the checksum file
 pytest improver_tests/acceptance/test_checksums.py
 ```
-
-Updating acceptance test data should not be used as a lazy way of making tests work.
-Even when large numbers of files need to be changed, it is important that only the specific files are changed rather than blindly replacing all KGOs.
-The updated KGO files should be inspected manually to ensure the changes are as expected.

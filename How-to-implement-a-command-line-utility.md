@@ -31,28 +31,18 @@ The acceptance test data files are maintained internally in a Met Office reposit
 
 Minimising the usage of input and output data files is desirable in the future, as described in issue [#1218](https://github.com/metoppv/improver/issues/1218).
 
-### Updating acceptance test data
+### Use of checksums
 
-Updating acceptance test data is controlled by the `RECREATE_KGO` environment variable.
+As stated above, the checksums are used to ensure the acceptance test data being used to test the code are the correct versions for the code revision being tested. To run all the acceptance tests use: `bin/improver-tests cli`
 
-The checksum test `improver_tests/acceptance/test_checksums.py` will detect addition and deletion of acceptance test data files, as well as changes to file contents.
-`RECREATE_KGO` needs to be set in order to update the checksum file, even if only input data is being updated.
-Tests will not run unless the initial checksum is correct - hence if new input data has been added, the checksum file must be updated before new output can be generated (if doing so via pytest).
+The first test to be run is `improver_tests/acceptance/test_checksums.py` which will fail if the test data and checksums do not correspond and stop any further tests. Running an individual test, e.g. `pytest -m acc -k threshold` will also compare the input data against the expected checksums and report if there is a mismatch.
 
-```sh
-export IMPROVER_ACC_TEST_DIR=/path/to/acceptance/data
-# Define path for new KGO files
-export RECREATE_KGO=/path/to/new/kgos
-# Run the checksum test to pick up any modified input files and update the checksum file.
-# This test will initially produce a fail result due to the existing checksum file being out of date.
-# However, that initial run will update the checksum file and subsequent re-runs of the same test should pass.
-pytest improver_tests/acceptance/test_checksums.py
-# Run the tests that will produce differing output
-pytest -m acc -k combine
-# Run the checksum test to pick up any modified output files and update the checksum file
-pytest improver_tests/acceptance/test_checksums.py
-```
+It is possible to bypass the comparison of data against checksums using: `export IMPROVER_IGNORE_CHECKSUMS=true`
 
-Updating acceptance test data should not be used as a lazy way of making tests work.
-Even when large numbers of files need to be changed, it is important that only the specific files are changed rather than blindly replacing all KGOs.
-The updated KGO files should be inspected manually to ensure the changes are as expected.
+This may be useful when in the midst of making changes.
+
+
+### Updating acceptance test data checksums
+
+Updating acceptance test data checksums is achieved using the command:
+`bin/improver_tests recreate_checksums`

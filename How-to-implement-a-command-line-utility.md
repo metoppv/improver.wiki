@@ -23,9 +23,27 @@ These acceptance tests consist of reference NetCDF input files and a 'known good
 
 See the [Running at your site](https://github.com/metoppv/improver/wiki/Running-at-your-site#test-suite) page for information on how to run the acceptance tests.
 
+### Recreating acceptance test data
+
+When a new test has been written and the input data has been put in place it is possible to generate the expected output:
+
+```sh
+export RECREATE_KGO=/path/to/new/kgos
+pytest -m acc -k combine
+unset RECREATE_KGO
+```
+The `RECREATE_KGO` path must be distinct from the input path (`IMPROVER_ACC_TEST_DIR`, see [Running at your site](https://github.com/metoppv/improver/wiki/Running-at-your-site#test-suite)). It is also possible to use this method to recreate all KGOs following changes that may affect them, for example modifications to metadata. 
+
+```sh
+export RECREATE_KGO=/path/to/new/kgos
+bin/improver-tests cli
+```
+
+In the singular or bulk case, it is important that the resulting KGO are sanity checked to ensure the test data remains sensible.
+
 ## Acceptance test checksums
 
-The input and output files are identified by checksums listed in [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS).
+The input and output files for acceptance tests are identified by checksums listed in [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS).
 Changes to the checksum file in the code repository identify when changes are made to the code requiring corresponding changes to the data files.
 The acceptance test data files are maintained internally in a Met Office repository, with the directory structure being based on the CLI plugin names.
 
@@ -41,8 +59,9 @@ It is possible to bypass the comparison of data against checksums using: `export
 
 This may be useful when in the midst of making changes.
 
-
 ### Updating acceptance test data checksums
 
 Updating acceptance test data checksums is achieved using the command:
 `bin/improver_tests recreate_checksums`
+
+The updated [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS) file will need to be committed to the IMPROVER repository along with the code that has required / led to the modified test inputs / outputs.

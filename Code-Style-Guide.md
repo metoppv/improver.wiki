@@ -384,7 +384,7 @@ Writing unit tests usually saves time in the long run and helps document the eff
 
 Unit tests should:
 1. Usually pass in representative inputs with the expected metadata and dimensions (consistent with what is enforced by the "load" module).
-2. Use centralised test [cube set-up utilities](https://github.com/metoppv/improver/blob/master/improver_tests/set_up_test_cubes.py) where possible.
+2. Use centralised test [cube set-up utilities](https://github.com/metoppv/improver/blob/master/improver/synthetic_data/set_up_test_cubes.py) where possible.
 3. Consider the most likely uses of the plugin and ensure these are represented in the unit tests.
 4. Consider possible edge cases e.g. cubes with different input dimensions.
 5. Ensure the correct output is generated in good cases.

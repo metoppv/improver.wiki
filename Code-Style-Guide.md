@@ -125,6 +125,8 @@ Within docstrings, when specifying a variable type, Python built-in data types c
 * str
 * bool
 
+Note that we are not currently adopting type-hinting, hence the need to define these clearly within the doc-string.
+
 In order for variable types to link correctly within [readthedocs](http://improver.readthedocs.io/en/latest/?badge=latest), the `intersphinx_mapping` needs to be updated to link to the documentation of the module where the variable type originates. For example:
 * numpy.ndarray
 * datatime.datetime

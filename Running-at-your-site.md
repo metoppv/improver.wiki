@@ -16,6 +16,49 @@ module load pythonlatest
 export IMPROVER_ACC_TEST_DIR=${IMPROVER_ACC_TEST_DIR:-$HOME/improver_acc_tests/}
 ```
 
+## Basic step-by-step usage example
+
+The steps below will install dependencies on a typical Linux system such as Ubuntu, Fedora, Debian or Red Hat.
+
+IMPROVER has been succesfully run on Apple macOS, however this is not the team's main focus for development. Setup on macOS is very similar but you will need to download [Conda for macOS](https://docs.conda.io/en/latest/miniconda.html) rather than for Linux.
+
+IMPROVER has not been tested on Windows. However, IMPROVER is likely to work as-is via [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/) - set up WSL, then once you have a Linux environment, follow these instructions.
+
+```bash
+# Install conda
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+# Follow the conda installer steps - accept the licence agreement, choose an installation path and do the initialisation
+# Close and re-open your shell to pick up the conda initialisation
+# Clone IMPROVER repository
+git clone https://github.com/metoppv/improver.git improver
+cd improver
+# Set up conda environment (the environment will be called "improver" by default)
+conda env create -f environment.yml
+conda activate improver
+# Run IMPROVER via command line
+bin/improver threshold --help
+bin/improver threshold --threshold-values=273.15,280,290 /path/to/your/data/air_temperature.nc
+# Install iris sample data files (used in the Python example below)
+conda install -c conda-forge iris-sample-data
+# Start the python interpreter interactively and use IMPROVER as a library
+python3
+```
+At the Python interpreter prompt:
+```python
+# Load an Iris cube with sample data
+import iris
+cube = iris.load(iris.sample_data_path("E1_north_america.nc"))[0]
+print(cube)
+# Load the IMPROVER library
+import improver
+# Call IMPROVER from within Python
+output = improver.cli.threshold.process(cube, threshold_values=[273.15, 280.0, 290.0])
+# Print the output cube and save as NetCDF
+print(output)
+iris.save(output, "output.nc")
+```
+
 ## Input data
 
 IMPROVER processes standardised data in NetCDF format.

@@ -51,9 +51,9 @@ import iris
 cube = iris.load(iris.sample_data_path("E1_north_america.nc"))[0]
 print(cube)
 # Load the IMPROVER library
-import improver
+import improver.cli as imprcli
 # Call IMPROVER from within Python
-output = improver.cli.threshold.process(cube, threshold_values=[273.15, 280.0, 290.0])
+output = imprcli.threshold.process(cube, threshold_values=[273.15, 280.0, 290.0])
 # Print the output cube and save as NetCDF
 print(output)
 iris.save(output, "output.nc")

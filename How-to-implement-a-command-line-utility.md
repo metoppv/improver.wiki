@@ -62,6 +62,6 @@ This may be useful when in the midst of making changes.
 ### Updating acceptance test data checksums
 
 Updating acceptance test data checksums is achieved using the command:
-`bin/improver_tests recreate_checksums`
+`bin/improver-tests recreate_checksums`
 
 The updated [improver_tests/acceptance/SHA256SUMS](https://github.com/metoppv/improver/blob/master/improver_tests/acceptance/SHA256SUMS) file will need to be committed to the IMPROVER repository along with the code that has required / led to the modified test inputs / outputs.

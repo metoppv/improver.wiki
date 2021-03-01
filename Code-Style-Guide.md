@@ -20,6 +20,8 @@
          * [Multiple returns](#multiple-returns)
       * [CLI acceptance tests](#cli-acceptance-tests)
    * [Licence information](#licence-information)
+   * [Making a new release](#making-a-new-release)
+
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
@@ -500,3 +502,10 @@ The following licence information should be added to each new file:
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 ```
+
+# Making a new release
+
+New release steps:
+
+1. Go to [Draft a new release](https://github.com/metoppv/improver/releases/new) page. The **tag version** and **release title** should be the version number prepended with 'v' (e.g., `v0.17.0`). Publish the release after adding any description text.
+2. Update the version number and sha256 checksum in the `meta.yaml` file of the conda-forge recipe by opening a pull request in the [improver-feedstock](https://github.com/conda-forge/improver-feedstock) repository. The checksum of the compressed `.tar.gz` IMPROVER source code can be obtained via `openssl sha256 <file name>`. Currently the people with write access to the improver-feedstock repository are @benfitzpatrick, @PaulAbernethy, @tjtg and @lucyleeow. You can ping one of these people to merge your pull request.

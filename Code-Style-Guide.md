@@ -507,5 +507,5 @@ The following licence information should be added to each new file:
 
 New release steps:
 
-1. Go to [Draft a new release](https://github.com/metoppv/improver/releases/new) page. The **tag version** and **release title** should be the version number prepended with 'v' (e.g., `v0.17.0`). Publish the release after adding any description text.
+1. Go to [Draft a new release](https://github.com/metoppv/improver/releases/new) page. The **tag version** and **release title** should be the version number prepended with 'v' (e.g., `v0.17.0`). It is important that the **tag version** follows this naming convention as this enables the source code to be automatically downloaded in the conda recipe. Publish the release after adding any description text.
 2. Update the version number and sha256 checksum in the `meta.yaml` file of the conda-forge recipe by opening a pull request in the [improver-feedstock](https://github.com/conda-forge/improver-feedstock) repository. The checksum of the compressed `.tar.gz` IMPROVER source code can be obtained via `openssl sha256 <file name>`. Currently the people with write access to the improver-feedstock repository are @benfitzpatrick, @PaulAbernethy, @tjtg and @lucyleeow. You can ping one of these people to merge your pull request.

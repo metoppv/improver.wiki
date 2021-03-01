@@ -7,7 +7,7 @@ conda install -c conda-forge improver
 
 If you would like to install the development version (or install in development mode) you can do this via [setuptools](https://setuptools.readthedocs.io/en/latest/) by downloading the code from this repository, installing the required dependencies and then using either `pip install` (`pip install -e`) or `python setup.py install` (`python setup.py develop`). Note that `pip install` will not work in an empty environment due to problems with installation of the dependency `iris` via pip.
 
-Required dependencies are listed in [`environment_py36_iris22.yml`](https://github.com/metoppv/improver/blob/master/envs/environment_py36_iris22.yml) and [`https://github.com/metoppv/improver/blob/master/envs/environment_py36_iris22.yml`](https://github.com/metoppv/improver/blob/master/envs/environment_py37_iris24.yml), depending on your version requirements. Both environment files are used to run the test suite on Github actions, so these conda environments file should stay up to date with any dependency changes.
+Required dependencies are listed in [`environment_py36_iris22.yml`](https://github.com/metoppv/improver/blob/master/envs/environment_py36_iris22.yml) and [`environment_py37_iris24.yml`](https://github.com/metoppv/improver/blob/master/envs/environment_py37_iris24.yml), depending on your version requirements. Both environment files are used to run the test suite on Github actions, so these conda environments file should stay up to date with any dependency changes.
 
 Alternatively, you can manually 'install' by downloading the code and putting the IMPROVER `bin/` directory in your PATH.
 

@@ -1,8 +1,15 @@
-## Environment setup
+## Installation
 
-IMPROVER should 'just work' when the software requirements are met, the code is downloaded and the `bin/` directory put in your PATH. There is currently no `setup.py` installation procedure.
+The latest release of IMPROVER can be installed using [conda](https://docs.conda.io/en/latest/) from the [conda-forge](https://anaconda.org/conda-forge/improver) channel using:
+```bash
+conda install -c conda-forge improver
+```
 
-Required dependencies are listed in `environment.yml` for [installation](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) using [conda](https://docs.anaconda.com/anaconda/install/). The `environment.yml` in the repository is used to run the test suite on Github actions, so this conda environment file should stay up to date with any dependency changes.
+If you would like to install the development version (or install in development mode) you can do this via [setuptools](https://setuptools.readthedocs.io/en/latest/) by downloading the code from this repository, installing the required dependencies and then using either `pip install` (`pip install -e`) or `python setup.py install` (`python setup.py develop`). Note that `pip install` will not work in an empty environment due to problems with installation of the dependency `iris` via pip.
+
+Required dependencies are listed in [`environment_py36_iris22.yml`](https://github.com/metoppv/improver/blob/master/envs/environment_py36_iris22.yml) and [`https://github.com/metoppv/improver/blob/master/envs/environment_py36_iris22.yml`](https://github.com/metoppv/improver/blob/master/envs/environment_py37_iris24.yml), depending on your version requirements. Both environment files are used to run the test suite on Github actions, so these conda environments file should stay up to date with any dependency changes.
+
+Alternatively, you can manually 'install' by downloading the code and putting the IMPROVER `bin/` directory in your PATH.
 
 If you have particular setup requirements such as [environment modules](https://modules.readthedocs.io/en/latest/), you can specify them in an `etc/site-init` script. This is a bash script that is sourced before IMPROVER sub-commands are run via the `bin/improver` top level command.
 

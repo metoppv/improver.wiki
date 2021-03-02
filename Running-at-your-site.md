@@ -37,15 +37,11 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 # Follow the conda installer steps - accept the licence agreement, choose an installation path and do the initialisation
 # Close and re-open your shell to pick up the conda initialisation
-# Clone IMPROVER repository
-git clone https://github.com/metoppv/improver.git improver
-cd improver
-# Set up conda environment (the environment will be called "improver" by default)
-conda env create -f environment.yml
-conda activate improver
+# Install IMPROVER from conda-forge (note you may want to do this in a conda environment)
+conda install -c conda-forge improver
 # Run IMPROVER via command line
-bin/improver threshold --help
-bin/improver threshold --threshold-values=273.15,280,290 /path/to/your/data/air_temperature.nc
+improver threshold --help
+improver threshold --threshold-values=273.15,280,290 /path/to/your/data/air_temperature.nc
 # Install iris sample data files (used in the Python example below)
 conda install -c conda-forge iris-sample-data
 # Start the python interpreter interactively and use IMPROVER as a library

@@ -7,7 +7,7 @@
          * [Avoiding 64-bit floats](#avoiding-64-bit-floats)
    * [Plugins](#plugins)
       * [Docstrings](#docstrings)
-      * [Variable types](#variable-types)
+      * [Type annotations](#type-annotations)
       * [Constants](#constants)
       * [Variable Names](#variable-names)
       * [Plugin Example](#plugin-example)

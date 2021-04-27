@@ -38,6 +38,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 - Use inline comments where functionality is not immediately obvious, eg where we do complex array or cube manipulation.  Consider the top level goal: that code should be readable to a non-expert developer.
 - Document in plugin docstrings and CLI help when we add or remove a dimension from a cube.
 - Ensure that functions and classes are unit tested and CLIs (command line interfaces) have acceptance tests.
+- Use type annotations on function and method interfaces, except for CLIs.
 
 ## Pull requests
 Smaller pull requests (low hundreds of lines) to the IMPROVER code base are preferred to larger ones (thousand lines or higher), if reasonably possible. Very large pull requests are difficult to review and can lead to mistakes - but are sometimes necessary for more efficient or ambitious changes.
@@ -118,16 +119,81 @@ Due to the use of [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentati
 * References: Link to available documentation.
 * Warns: Warnings raised.
 
-"Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a tuple with a description of what is contained in the tuple. See [this StackOverflow question](https://stackoverflow.com/questions/29221551/can-sphinx-napoleon-document-function-returning-multiple-arguments) for more details or example below.
+"Napolean Google style" Returns: only displays properly in Sphinx if there is only one variable being returned. If more than one variable is being returned then the return value should be a list of each item returned in the tuple. See the example below.
 
-## Variable types
+## Type annotations
+
+All function and method interfaces, except for those in CLIs (see below), should have [type annotations](https://docs.python.org/3/library/typing.html). Type annotations have been part of Python since version 3.5. Here is a simple example showing type annotations for a function that takes a string and returns a string.
+
+```python
+def greeting(name: str) -> str:
+    return 'Hello ' + name
+```
+
+Types are available from the typing module. For example
+
+```python
+from typing import List
+
+def first_in_list_of_str(list_of_str: List[str]) -> str:
+    return list_of_str[0]
+```
+
+If an argument or return value can have multiple types, use Union.
+
+```python
+from typing import List, Union
+
+def length_of_str_or_list(arg: Union[str, List[str]]) -> int:
+    return len(arg)
+```
+
+Do not put types in the docstring (except for CLIs, see next section).
+
+```python
+def greeting(name: str) -> str:
+    """My greeting.
+
+    Args:
+        name:
+            The name to greet.
+
+    Returns:
+        The greeting with appropriate name.
+    """
+    return 'Hello ' + name
+```
+
+If a function or method has multiple returns then the return type is a Tuple. The return in the docstring should be a list (in rst/markdown style).
+
+```python
+from typing import Tuple
+
+def first_and_last(list_of_str: List[str]) -> Tuple[str, str]:
+    """First and last items.
+
+    Args:
+        list_of_str:
+            A list of strings.
+
+    Returns:
+        - First item.
+        - Second item.
+    """
+    return list_of_str[0], list_of_str[-1]
+```
+
+See the plugin example below, and throughout the existing codebase for more examples.
+
+## Variable types in CLIs
+
+Note that we use clize in the CLIs which uses type annotations at runtime, hence the need to define these clearly within the docstring.
+
 Within docstrings, when specifying a variable type, Python built-in data types can be used directly e.g.
 * int
 * float
 * str
 * bool
-
-Note that we are not currently adopting type-hinting, hence the need to define these clearly within the doc-string.
 
 In order for variable types to link correctly within [readthedocs](http://improver.readthedocs.io/en/latest/?badge=latest), the `intersphinx_mapping` needs to be updated to link to the documentation of the module where the variable type originates. For example:
 * numpy.ndarray
@@ -174,65 +240,61 @@ Plugins (classes) should be an example of a non-trivial algorithm or set of algo
 
 import warnings
 
+from iris.cube import Cube
+
 
 class MyPlugin(object):
     """Title sentence to describe purpose of MyPlugin.
 
     Further description to help create a meaningful docstring.
-
     """
     # Simple variables can be passes into the __init__ method.
-    def __init__(self, simple_variable):
+    def __init__(self, simple_variable: float) -> None:
         """Description of what's done in __init__.
 
         e.g. set up processing for MyPlugin.
 
         Args:
-            simple_variable (float):
+            simple_variable:
                 A simple variable to demonstrate how a variable is passed to
                 the __init__ method.
-
         """
         self.simple_variable = simple_variable
 
     @staticmethod
-    def my_static_method(cube, multiplier=2):
+    def my_static_method(cube: Cube, multiplier: int = 2) -> Cube:
         """Description of what my_static_method is trying to do.
 
         Args:
-            cube (iris.cube.Cube):
+            cube:
                 An example cube for processing by my_static_method.
-            multiplier (Optional[int]):
-                An argument with a default value, making it an
-                optional argument.
+            multiplier:
+                An argument with a default value.
 
         Returns:
-            iris.cube.Cube:
-                Output cube after manipulation.
-
+            Output cube after manipulation.
         """
         new_cube = cube * multiplier
         return new_cube
 
     @staticmethod
-    def my_static_method_multiple_returns(cube):
+    def my_static_method_multiple_returns(cube: Cube) -> Tuple[float, float]:
         """Description of what my_static_method_multiple_returns
         is trying to do.
 
         Args:
-            cube (iris.cube.Cube):
+            cube:
                 An example cube for processing.
 
         Returns:
-            Tuple[float, float]:
-                Tuple containing the max and min values of the cube data.
-
+            - The max value of the cube data.
+            - The min value of the cube data.
         """
         max_value = cube.data.max()
         min_value = cube.data.min()
         return max_value, min_value
 
-    def _my_private_method(cube):
+    def _my_private_method(cube: Cube) -> str:
         """Description of what _my_private_method is trying to do.
 
         As this is a private method, taking only an argument already
@@ -240,21 +302,22 @@ class MyPlugin(object):
         need to define the input argument again.
 
         Returns:
-            str:
-                The name of the diagnostic within the cube.
-
+            The name of the diagnostic within the cube.
         """
         return cube.name()
 
-    def my_method(self, multiplier):
+    def my_method(self, multiplier: float) -> float:
         """Description of what my_method is trying to do.
 
         This method uses the instance of the class, and therefore
         shouldn't be a static method.
 
+        Args:
+            multiplier:
+                A multiplier.
+
         Returns:
-            float:
-                Output cube after manipulation.
+            The multiplied value.
 
         Raises:
             ValueError: If the value exceeds the allowed
@@ -270,44 +333,43 @@ class MyPlugin(object):
             Bauer, P., Thorpe, A., Brunet, G. (2015) The quiet
              revolution of numerical weather prediction.
             Nature, Vol 525, pp 47-55
-
         """
-        updated_simple_variable = (self.simple_variable * 2)/3
+        updated_simple_variable = (self.simple_variable * 2) / 3
         if updated_simple_variable > 100:
-            msg = ("An updated simple variable of {} exceeds "
-                   "the allowable upper limit of 100."
-                   .format(updated_simple_variable))
+            msg = (
+                "An updated simple variable of {} exceeds "
+                "the allowable upper limit of 100.".format(updated_simple_variable)
+            )
             raise ValueError(msg)
         elif updated_simple_variable > 50:
-            msg = ("The updated simple variable of {} "
-                   "is higher than expected. "
-                   "Expected range is > 0 and <= 50."
-                   .format(updated_simple_variable))
+            msg = (
+                "The updated simple variable of {} "
+                "is higher than expected. "
+                "Expected range is > 0 and <= 50.".format(updated_simple_variable)
+            )
             raise warnings.warn(msg)
         elif updated_simple_variable <= 0:
-            msg = ("An updated simple variable of {} is "
-                   "below the allowable lower limit of 0."
-                   .format(updated_simple_variable))
+            msg = (
+                "An updated simple variable of {} is "
+                "below the allowable lower limit of 0.".format(updated_simple_variable)
+            )
             raise ValueError(msg)
         return updated_simple_variable
 
-    def process(self, cube):
+    def process(self, cube: Cube) -> Cube:
         """Description for what's done in the process method.
 
         Args:
-            cube (iris.cube.Cube):
+            cube:
                 An example cube for processing.
 
         Returns:
-            iris.cube.Cube:
-                Output cube after multiplying the input cube by the
-                simple variable.
-
+            Output cube after multiplying the input cube by the
+            simple variable.
         """
         # Inline comments can be added, if required.
         cube = self.my_static_method(cube)
-        (max_val,
-         min_val) = self.my_static_method_multiple_returns(cube)
+        (max_val, min_val) = self.my_static_method_multiple_returns(cube)
         new_cube = cube
         if min_val > 0.0 and max_val < 100.0:
             new_simple_variable = self.my_method()
